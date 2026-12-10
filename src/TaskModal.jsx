@@ -1,5 +1,11 @@
-// Add / edit / delete modal (M5 crud-modal).
+// Add / edit / delete modal (M5 crud-modal) + Context field (M9 task-context).
 import { useState } from 'react';
+import TypeBadge, { TYPE_STYLES } from './TypeBadge.jsx';
+import { timeAgo } from './timeAgo.js';
+
+const AI_TOOLS = ['Claude', 'ChatGPT', 'Cursor', 'Lovable', 'Replit', 'Other'];
+
+const CONTEXT_TEMPLATE = `## Background\n\n## Constraints\n\n## Tried so far\n\n## Pick up\n`;
 
 const EMPTY_TASK = {
   title: '',
@@ -8,6 +14,9 @@ const EMPTY_TASK = {
   status: 'todo',
   assignee: '',
   dueDate: '',
+  context: CONTEXT_TEMPLATE,
+  contextTool: null,
+  contextUpdatedAt: null,
 };
 
 export default function TaskModal({ task, team, stages, onSave, onDelete, onClose }) {
@@ -16,6 +25,10 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
 
   function update(field, value) {
     setForm((prev) => ({ ...prev, [field]: value }));
+  }
+
+  function updateContext(field, value) {
+    setForm((prev) => ({ ...prev, [field]: value, contextUpdatedAt: new Date().toISOString() }));
   }
 
   function handleSubmit(e) {
@@ -36,11 +49,15 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
       <form
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[560px] rounded-2xl bg-surface-card p-6 shadow-xl"
+        className="max-h-[90vh] w-full max-w-[560px] overflow-y-auto rounded-2xl bg-surface-card p-6 shadow-xl"
       >
-        <h2 className="mb-4 font-heading text-xl font-bold text-text-primary">
-          {isNew ? 'New vibe task' : 'Edit task'}
-        </h2>
+        <div className={`-mx-6 -mt-6 mb-5 h-2 rounded-t-2xl ${(TYPE_STYLES[form.type] || TYPE_STYLES.feature).topBar}`} />
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="font-heading text-xl font-bold text-text-primary">
+            {isNew ? 'New vibe task' : 'Edit task'}
+          </h2>
+          <TypeBadge type={form.type} />
+        </div>
 
         <div className="space-y-4">
           <div>
@@ -101,6 +118,37 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
                 value={form.dueDate || ''}
                 onChange={(e) => update('dueDate', e.target.value)}
               />
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-surface-page p-3 ring-1 ring-black/5">
+            <div className="mb-1 flex items-center justify-between">
+              <label className={label}>Context (Markdown)</label>
+              <span className="text-[11px] text-text-muted">
+                Last updated {timeAgo(form.contextUpdatedAt)}
+              </span>
+            </div>
+            <textarea
+              className={`${input} font-mono text-xs`}
+              rows={8}
+              value={form.context || ''}
+              onChange={(e) => updateContext('context', e.target.value)}
+              placeholder="Background / Constraints / Tried so far / Pick up"
+            />
+            <div className="mt-2 flex items-center gap-2">
+              <label className="text-xs font-semibold text-text-muted">AI tool</label>
+              <select
+                className="rounded-md border border-gray-300 bg-white px-2 py-1 text-xs text-text-primary"
+                value={form.contextTool || ''}
+                onChange={(e) => updateContext('contextTool', e.target.value || null)}
+              >
+                <option value="">Choose...</option>
+                {AI_TOOLS.map((tool) => (
+                  <option key={tool} value={tool}>
+                    {tool}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
         </div>
