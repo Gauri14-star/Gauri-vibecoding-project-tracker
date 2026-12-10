@@ -69,7 +69,7 @@ function TaskCard({ task, team, onOpen, onHandoff, onCopy, onMove, highlighted, 
       {stats.total > 0 && (
         <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-text-primary ring-1 ring-slate-200">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
-          {stats.total} prompts / {stats.worked} worked
+          {stats.total} {stats.total === 1 ? 'prompt' : 'prompts'} / {stats.worked} worked
         </p>
       )}
 

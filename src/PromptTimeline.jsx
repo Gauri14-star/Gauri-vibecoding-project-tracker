@@ -40,7 +40,7 @@ export default function PromptTimeline({ prompts = [], onChange }) {
           Prompt timeline
         </span>
         <span className="font-mono text-[11px] text-text-muted">
-          {total} prompts / {worked} worked
+          {total} {total === 1 ? 'prompt' : 'prompts'} / {worked} worked
         </span>
       </div>
 

@@ -41,7 +41,7 @@ export function useLocalStorage(key, initialValue) {
 }
 
 export default function App() {
-  const [tasks, setTasks] = useLocalStorage('vibetracker.tasks', SEED_TASKS);
+  const [tasks, setTasks] = useLocalStorage('vibetracker.tasks.demo', SEED_TASKS);
   const [editing, setEditing] = useState(null);
   const [toast, setToast] = useState('');
   const [highlightId, setHighlightId] = useState(null);
