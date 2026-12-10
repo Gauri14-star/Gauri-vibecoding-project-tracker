@@ -1,32 +1,48 @@
-// Kanban board with four columns (M4 data-model, M5 crud-modal).
+// Kanban board with four columns (M4 data-model, M5 crud-modal, M6 tag-style, M7 task-owner).
+import TypeBadge, { TYPE_STYLES } from './TypeBadge.jsx';
+import { Avatar } from './TeamStrip.jsx';
 
-function initials(name) {
-  return name
-    .split(' ')
-    .map((part) => part[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
-}
-
-function TaskCard({ task, onOpen }) {
+function TaskCard({ task, team, onOpen, onHandoff, highlighted }) {
+  const style = TYPE_STYLES[task.type] || TYPE_STYLES.feature;
   return (
     <div
       onClick={() => onOpen(task)}
-      className="cursor-pointer rounded-xl bg-surface-card p-4 shadow-sm ring-1 ring-black/5 transition hover:shadow-md"
+      className={`cursor-pointer rounded-xl border-l-4 bg-surface-card p-4 shadow-sm ring-1 transition hover:shadow-md ${style.stripe} ${
+        highlighted ? 'ring-2 ring-brand-accent' : 'ring-black/5'
+      }`}
     >
-      <p className="text-sm font-medium text-text-primary">{task.title}</p>
-      <div className="mt-3 flex items-center justify-between">
-        <span className="text-xs text-text-muted">{task.assignee}</span>
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-primary text-xs font-semibold text-white">
-          {initials(task.assignee)}
-        </span>
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-sm font-medium text-text-primary">{task.title}</p>
+        <TypeBadge type={task.type} />
+      </div>
+      <div className="mt-3 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Avatar name={task.assignee} size="h-8 w-8 text-sm" />
+          <span className="text-xs font-medium text-text-primary">{task.assignee}</span>
+        </div>
+        <select
+          value=""
+          onClick={(e) => e.stopPropagation()}
+          onChange={(e) => onHandoff(task.id, e.target.value)}
+          className="rounded-md border border-gray-300 bg-white px-1 py-1 text-xs text-text-muted"
+        >
+          <option value="" disabled>
+            Hand off to...
+          </option>
+          {team
+            .filter((name) => name !== task.assignee)
+            .map((name) => (
+              <option key={name} value={name}>
+                {name}
+              </option>
+            ))}
+        </select>
       </div>
     </div>
   );
 }
 
-export default function Board({ tasks, stages, onOpen }) {
+export default function Board({ tasks, stages, team, onOpen, onHandoff, highlightId }) {
   return (
     <main className="grid grid-cols-4 gap-4">
       {stages.map((stage) => {
@@ -45,7 +61,16 @@ export default function Board({ tasks, stages, onOpen }) {
                   Nothing here yet. Your next idea goes here.
                 </p>
               ) : (
-                columnTasks.map((task) => <TaskCard key={task.id} task={task} onOpen={onOpen} />)
+                columnTasks.map((task) => (
+                  <TaskCard
+                    key={task.id}
+                    task={task}
+                    team={team}
+                    onOpen={onOpen}
+                    onHandoff={onHandoff}
+                    highlighted={task.id === highlightId}
+                  />
+                ))
               )}
             </div>
           </section>

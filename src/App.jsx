@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import Board from './Board.jsx';
 import { SEED_TASKS } from './seedTasks.js';
 import TaskModal from './TaskModal.jsx';
+import TeamStrip, { Toast } from './TeamStrip.jsx';
 
 /**
  * Vibecoding Project Tracker — starter scaffold.
@@ -79,6 +80,18 @@ export function useLocalStorage(key, initialValue) {
 export default function App() {
     const [tasks, setTasks] = useLocalStorage('vibetracker.tasks', SEED_TASKS);
       const [editing, setEditing] = useState(null);
+      const [toast, setToast] = useState('');
+      const [highlightId, setHighlightId] = useState(null);
+
+  function handOff(id, name) {
+    setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, assignee: name } : t)));
+    setToast(`Handed off to ${name}.`);
+    setHighlightId(id);
+    setTimeout(() => {
+      setToast('');
+      setHighlightId(null);
+    }, 2000);
+  }
 
   function saveTask(task) {
     if (task.id) {
@@ -135,7 +148,18 @@ export default function App() {
           Add a "+" button that opens a modal with every Task field.
           Clicking a card should open the same modal in edit mode.
       */}
-            <Board tasks={tasks} stages={STAGES} />
+            <TeamStrip team={TEAM} tasks={tasks} />
+
+      <Board
+        tasks={tasks}
+        stages={STAGES}
+        team={TEAM}
+        onOpen={setEditing}
+        onHandoff={handOff}
+        highlightId={highlightId}
+      />
+
+      <Toast message={toast} />
     </div>
   );
 }
