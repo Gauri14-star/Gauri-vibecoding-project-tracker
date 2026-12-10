@@ -1,5 +1,5 @@
 // Add / edit / delete modal (M5 crud-modal) + Context field (M9) + Copy Context (M10).
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import TypeBadge, { TYPE_STYLES } from './TypeBadge.jsx';
 import { timeAgo } from './timeAgo.js';
 
@@ -23,6 +23,15 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
   const isNew = !task.id;
   const [form, setForm] = useState({ ...EMPTY_TASK, assignee: team[0], ...task });
 
+  // Close with the Escape key.
+  useEffect(() => {
+    function onKey(e) {
+      if (e.key === 'Escape') onClose();
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
   function update(field, value) {
     setForm((prev) => ({ ...prev, [field]: value }));
   }
@@ -37,23 +46,26 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
     onSave({ ...form, dueDate: form.dueDate || null });
   }
 
-  const label = 'mb-1 block text-xs font-semibold uppercase tracking-wide text-text-muted';
+  const label = 'mb-1 block font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-text-muted';
   const input =
-    'w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/30';
+    'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-text-primary placeholder:text-slate-500 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20';
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/30 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <form
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="task-modal-title"
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[90vh] w-full max-w-[560px] overflow-y-auto rounded-2xl bg-surface-card p-6 shadow-xl"
+        className="glass-strong animate-pop max-h-[90vh] w-full max-w-[560px] overflow-y-auto rounded-3xl p-6"
       >
-        <div className={`-mx-6 -mt-6 mb-5 h-2 rounded-t-2xl ${(TYPE_STYLES[form.type] || TYPE_STYLES.feature).topBar}`} />
+        <div className={`-mx-6 -mt-6 mb-5 h-1 rounded-t-3xl ${(TYPE_STYLES[form.type] || TYPE_STYLES.feature).topBar}`} />
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-heading text-xl font-bold text-text-primary">
+          <h2 id="task-modal-title" className="font-heading text-xl font-bold text-text-primary">
             {isNew ? 'New vibe task' : 'Edit task'}
           </h2>
           <TypeBadge type={form.type} />
@@ -61,8 +73,9 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
 
         <div className="space-y-4">
           <div>
-            <label className={label}>Title</label>
+            <label htmlFor="f-title" className={label}>Title</label>
             <input
+              id="f-title"
               className={input}
               value={form.title}
               onChange={(e) => update('title', e.target.value)}
@@ -73,8 +86,9 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
           </div>
 
           <div>
-            <label className={label}>Description</label>
+            <label htmlFor="f-desc" className={label}>Description</label>
             <textarea
+              id="f-desc"
               className={input}
               rows={3}
               value={form.description}
@@ -84,15 +98,15 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className={label}>Type</label>
-              <select className={input} value={form.type} onChange={(e) => update('type', e.target.value)}>
+              <label htmlFor="f-type" className={label}>Type</label>
+              <select id="f-type" className={input} value={form.type} onChange={(e) => update('type', e.target.value)}>
                 <option value="feature">Feature</option>
                 <option value="bug">Bug</option>
               </select>
             </div>
             <div>
-              <label className={label}>Status</label>
-              <select className={input} value={form.status} onChange={(e) => update('status', e.target.value)}>
+              <label htmlFor="f-status" className={label}>Status</label>
+              <select id="f-status" className={input} value={form.status} onChange={(e) => update('status', e.target.value)}>
                 {stages.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.label}
@@ -101,8 +115,8 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
               </select>
             </div>
             <div>
-              <label className={label}>Assignee</label>
-              <select className={input} value={form.assignee} onChange={(e) => update('assignee', e.target.value)}>
+              <label htmlFor="f-assignee" className={label}>Assignee</label>
+              <select id="f-assignee" className={input} value={form.assignee} onChange={(e) => update('assignee', e.target.value)}>
                 {team.map((name) => (
                   <option key={name} value={name}>
                     {name}
@@ -111,8 +125,9 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
               </select>
             </div>
             <div>
-              <label className={label}>Due date</label>
+              <label htmlFor="f-due" className={label}>Due date</label>
               <input
+                id="f-due"
                 type="date"
                 className={input}
                 value={form.dueDate || ''}
@@ -121,14 +136,15 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
             </div>
           </div>
 
-          <div className="rounded-xl bg-surface-page p-3 ring-1 ring-black/5">
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3">
             <div className="mb-1 flex items-center justify-between">
-              <label className={label}>Context (Markdown)</label>
+              <label htmlFor="f-context" className={label}>Context (Markdown)</label>
               <span className="text-[11px] text-text-muted">
                 Last updated {timeAgo(form.contextUpdatedAt)}
               </span>
             </div>
             <textarea
+              id="f-context"
               className={`${input} font-mono text-xs`}
               rows={8}
               value={form.context || ''}
@@ -136,9 +152,10 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
               placeholder="Background / Constraints / Tried so far / Pick up"
             />
             <div className="mt-2 flex items-center gap-2">
-              <label className="text-xs font-semibold text-text-muted">AI tool</label>
+              <label htmlFor="f-tool" className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-text-muted">AI tool</label>
               <select
-                className="rounded-md border border-gray-300 bg-white px-2 py-1 text-xs text-text-primary"
+                id="f-tool"
+                className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs text-text-primary"
                 value={form.contextTool || ''}
                 onChange={(e) => updateContext('contextTool', e.target.value || null)}
               >
@@ -160,7 +177,7 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
             <button
               type="button"
               onClick={() => onDelete(task.id)}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
+              className="rounded-xl px-3 py-2 text-sm font-medium text-type-bug hover:bg-rose-50"
             >
               Delete
             </button>
@@ -169,20 +186,20 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
             <button
               type="button"
               onClick={() => onCopy(form)}
-              className="rounded-lg bg-brand-primary/10 px-4 py-2 text-sm font-semibold text-brand-primary hover:bg-brand-primary hover:text-white"
+              className="rounded-xl border border-brand-primary/30 bg-cyan-50 px-4 py-2 text-sm font-semibold text-brand-primary hover:bg-brand-primary hover:text-white"
             >
               Copy Context
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-text-primary hover:bg-gray-50"
+              className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-text-primary hover:bg-slate-50"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-brand-primary px-4 py-2 text-sm font-semibold text-white hover:bg-brand-accent"
+              className="neon-button rounded-xl px-5 py-2 text-sm font-bold"
             >
               Save
             </button>

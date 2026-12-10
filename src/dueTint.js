@@ -3,10 +3,22 @@
 const DAY = 24 * 60 * 60 * 1000;
 
 export const DUE_STYLES = {
-  safe: { card: 'bg-due-safe/10', pill: 'bg-due-safe/15 text-due-safe' },
-  warning: { card: 'bg-due-warning/15', pill: 'bg-due-warning/20 text-due-warning' },
-  overdue: { card: 'bg-due-overdue/10', pill: 'bg-due-overdue/15 text-due-overdue' },
-  neutral: { card: 'bg-surface-card', pill: 'bg-due-neutral/15 text-due-neutral' },
+  safe: {
+    card: 'bg-[radial-gradient(120%_80%_at_100%_0%,rgba(16,185,129,0.12),transparent_60%)]',
+    pill: 'bg-emerald-50 text-due-safe ring-1 ring-due-safe/30',
+  },
+  warning: {
+    card: 'bg-[radial-gradient(120%_80%_at_100%_0%,rgba(245,158,11,0.16),transparent_60%)]',
+    pill: 'bg-amber-50 text-due-warning ring-1 ring-due-warning/30',
+  },
+  overdue: {
+    card: 'bg-[radial-gradient(120%_80%_at_100%_0%,rgba(225,29,72,0.12),transparent_60%)]',
+    pill: 'bg-red-50 text-due-overdue ring-1 ring-due-overdue/30',
+  },
+  neutral: {
+    card: '',
+    pill: 'bg-slate-100 text-due-neutral ring-1 ring-slate-300',
+  },
 };
 
 // Returns { state, label } for a task.

@@ -4,6 +4,7 @@ import { SEED_TASKS } from './seedTasks.js';
 import TaskModal from './TaskModal.jsx';
 import TeamStrip, { Toast } from './TeamStrip.jsx';
 import { copyTaskContext } from './copyContext.js';
+import AnchorBoard, { DEFAULT_ANCHORS } from './AnchorBoard.jsx';
 
 // The four columns of the board, in render order.
 export const STAGES = [
@@ -43,6 +44,14 @@ export default function App() {
   const [editing, setEditing] = useState(null);
   const [toast, setToast] = useState('');
   const [highlightId, setHighlightId] = useState(null);
+  const [anchors, setAnchors] = useLocalStorage('vibetracker.anchors', DEFAULT_ANCHORS);
+
+  function updateAnchor(id, url) {
+    setAnchors((prev) => prev.map((a) => (a.id === id ? { ...a, url } : a)));
+  }
+
+  const doneCount = tasks.filter((t) => t.status === 'done').length;
+  const progress = tasks.length ? Math.round((doneCount / tasks.length) * 100) : 0;
 
   function showToast(message, id = null) {
     setToast(message);
@@ -84,20 +93,52 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen p-6">
-      <header className="mb-6 flex items-end justify-between">
-        <div>
-          <h1 className="font-heading text-2xl font-bold text-text-primary">VibeBoard</h1>
-          <p className="text-sm text-text-muted">Track every vibecoding task from prompt to ship.</p>
+    <div className="mx-auto min-h-screen max-w-[1440px] px-6 py-8">
+      <div className="aurora" />
+      <div className="grid-overlay" />
+
+      <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-white bg-white/80 shadow-md backdrop-blur">
+            <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-cyan-200/60 to-emerald-200/60 blur-md" />
+            <svg viewBox="0 0 24 24" className="relative h-6 w-6 text-brand-primary" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" />
+            </svg>
+          </div>
+          <div>
+            <h1 className="font-heading text-3xl font-bold tracking-tight text-text-primary">
+              <span className="neon-text">Vibe</span>Board
+            </h1>
+            <p className="font-mono text-xs text-text-muted">track every vibecoding task / prompt -&gt; ship</p>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={() => setEditing({})}
-          className="rounded-lg bg-brand-primary px-4 py-2 text-sm font-semibold text-white shadow hover:bg-brand-accent"
-        >
-          + New vibe task
-        </button>
+
+        <div className="flex items-center gap-4">
+          <div className="glass hidden items-center gap-3 rounded-2xl px-4 py-2.5 sm:flex">
+            <div className="text-right">
+              <p className="font-mono text-lg font-bold leading-none text-text-primary">{progress}%</p>
+              <p className="font-mono text-[10px] uppercase tracking-wider text-text-muted">
+                {doneCount}/{tasks.length} shipped
+              </p>
+            </div>
+            <div
+              className="h-9 w-9 rounded-full "
+              style={{ background: `conic-gradient(#0E7490, #047857 ${progress * 3.6}deg, #CBD5E1 0deg)` }}
+            >
+              <div className="m-[4px] h-[28px] w-[28px] rounded-full bg-white" />
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setEditing({})}
+            className="neon-button rounded-2xl px-5 py-3 text-sm font-bold transition hover:-translate-y-0.5"
+          >
+            + New vibe task
+          </button>
+        </div>
       </header>
+
+      <AnchorBoard anchors={anchors} onChange={updateAnchor} />
 
       <TeamStrip team={TEAM} tasks={tasks} />
 

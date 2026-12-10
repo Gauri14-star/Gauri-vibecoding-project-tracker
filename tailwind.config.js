@@ -4,11 +4,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand:   { primary: '#6D28D9', accent: '#8B5CF6' },
-        surface: { page: '#F7F7FB', card: '#FFFFFF' },
-        text:    { primary: '#1F2937', muted: '#6B7280' },
-        type:    { feature: '#2563EB', bug: '#E11D48' },
-        due:     { safe: '#10B981', warning: '#F59E0B', overdue: '#DC2626', neutral: '#9CA3AF' },
+        brand:   { primary: '#0E7490', accent: '#047857' },
+        surface: { page: '#EEF3F8', card: '#FFFFFF' },
+        text:    { primary: '#0F172A', muted: '#475569' },
+        type:    { feature: '#0369A1', bug: '#BE123C' },
+        due:     { safe: '#047857', warning: '#B45309', overdue: '#B91C1C', neutral: '#475569' },
       },
       fontFamily: {
         heading: ['"Space Grotesk"', 'sans-serif'],

@@ -4,11 +4,11 @@
 
 ## 1. Mood / vibe
 
-Calm, focused and a little playful: a quiet studio desk where your AI teammates hand you sticky notes.
+Calm, futuristic and readable: frosted light-glass panels floating over a soft pastel aurora, with deep teal accents that meet WCAG AA contrast.
 
-Visual references: Linear, Notion boards, Things 3
+Visual references: Apple visionOS glass, Linear, Arc browser
 
-Anti-references: busy Jira dashboards, neon "hacker" themes
+Anti-references: busy Jira dashboards, low-contrast dark themes, neon gaming RGB
 
 ## 2. Color palette
 
@@ -16,46 +16,46 @@ Anti-references: busy Jira dashboards, neon "hacker" themes
 
 | Token | Hex | Where it shows up |
 |---|---|---|
-| `brand-primary` | `#6D28D9` | Header, "+" button, focus rings |
-| `brand-accent` | `#8B5CF6` | Highlights, hover states, links |
-| `surface-page` | `#F7F7FB` | Page background |
-| `surface-card` | `#FFFFFF` | Card background |
-| `text-primary` | `#1F2937` | Body text |
-| `text-muted` | `#6B7280` | Captions, dates, counts |
+| `brand-primary` | `#0E7490` | Deep teal: "+" button, focus rings, Copy Context |
+| `brand-accent` | `#047857` | Emerald: success states, gradient end, filled deliverables |
+| `surface-page` | `#EEF3F8` | Cool light page background under the aurora |
+| `surface-card` | `#FFFFFF` | White frosted glass (60-94% opacity) |
+| `text-primary` | `#0F172A` | Body text (17:1 contrast on white) |
+| `text-muted` | `#475569` | Captions, dates, counts (7.5:1 on white) |
 
 ### Task type (M6 `tag-style`)
 
 | Token | Hex | When used |
 |---|---|---|
-| `type-feature` | `#2563EB` | Cards tagged `feature` (accent stripe + sparkle icon) |
-| `type-bug` | `#E11D48` | Cards tagged `bug` (accent stripe + bug icon) |
+| `type-feature` | `#0369A1` | Cards tagged `feature` (blue edge + sparkle icon + text label) |
+| `type-bug` | `#BE123C` | Cards tagged `bug` (rose edge + bug icon + text label) |
 
 ### Due-date states (M8 `due-tint`)
 
 | Token | Hex | When used |
 |---|---|---|
-| `due-safe` | `#10B981` | More than 2 days out |
-| `due-warning` | `#F59E0B` | Less than 24 hours |
-| `due-overdue` | `#DC2626` | Past due |
-| `due-neutral` | `#9CA3AF` | Done (overrides date) |
+| `due-safe` | `#047857` | More than 2 days out |
+| `due-warning` | `#B45309` | Less than 24 hours |
+| `due-overdue` | `#B91C1C` | Past due |
+| `due-neutral` | `#475569` | Done (overrides date) |
 
 ## 3. Typography
 
 | Role | Font | Why |
 |---|---|---|
-| Heading | Space Grotesk | Friendly and slightly techy, gives the board personality. |
-| Body | Inter | Very readable at small sizes on cards and in forms. |
-| Monospace (tags, badges, code) | JetBrains Mono | Clear for prompts, tags and code snippets in the Context field. |
+| Heading | Space Grotesk | Geometric and techy, gives the board a futuristic personality. |
+| Body | Inter | Very readable at small sizes on light glass. |
+| Monospace (tags, badges, code) | JetBrains Mono | Terminal feel for labels, counters and the Context prompt field. |
 
-Sizes: page title 24px semibold; section header 16px semibold uppercase; card title 14px medium; body 14px regular; caption 12px regular muted.
+Sizes: page title 30px bold; section labels 12px mono uppercase with wide tracking; card title 15px semibold; body 14px regular; caption 11px mono muted.
 
 ## 4. Component principles
 
-- **Cards:** White, 12px rounded corners, soft shadow, a 4px colored left stripe for the task type, and the owner's initials in a circle at the bottom right.
-- **Buttons:** Primary buttons are solid brand-primary with white text; secondary buttons are outlined; every button has a visible focus ring.
-- **Modal:** Centered, max 560px wide, dimmed background, fields grouped from most to least important, Save on the right and Delete in red on the left.
-- **Empty states:** A short friendly sentence and a dashed outline instead of a blank column.
-- **Drag affordance (if used):** The card lifts slightly with a stronger shadow and the target column highlights in brand-accent.
+- **Cards:** Frosted white glass with a 1px white border, a thin left edge in the task-type color, and a soft radial tint in the corner for the due state. Every state also has a text label, so color is never the only signal. Cards lift on hover and are keyboard focusable.
+- **Buttons:** The primary button is a teal-to-emerald gradient with white text (AA contrast); secondary buttons are outlined; every control has a 3px teal focus ring for keyboard users.
+- **Modal:** Near-opaque white glass over a blurred backdrop, max 560px wide, labelled fields, closes with Escape, Save on the right and Delete in rose on the left.
+- **Empty states:** A short friendly mono sentence inside a dashed glass outline instead of a blank column.
+- **Drag affordance (if used):** The card lifts with a stronger glow and the target column lights up with a cyan border.
 
 ## 5. Voice / microcopy
 
@@ -70,8 +70,8 @@ Sizes: page title 24px semibold; section header 16px semibold uppercase; card ti
 ## 6. Logo / wordmark
 
 - **Product name:** VibeBoard
-- **Wordmark style:** "Vibe" in Space Grotesk bold, brand-primary, plus "Board" in regular weight, text-primary.
+- **Wordmark style:** "Vibe" in Space Grotesk bold with a teal-to-emerald gradient, plus "Board" in solid text-primary, next to a sparkle mark in a glass tile.
 
 ## 7. Out of scope (this hackathon)
 
-No dark mode toggle, no multiple themes, no animations beyond a 200 ms toast fade, no custom icon set (use Lucide icons).
+No dark mode toggle (light only), no multiple themes, no heavy animations beyond the slow aurora drift, toast fade and hover lift (all switched off for users with reduced-motion settings), no custom icon set.

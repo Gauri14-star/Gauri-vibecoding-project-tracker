@@ -3,11 +3,104 @@
 @tailwind utilities;
 
 html, body, #root {
-  height: 100%;
+  min-height: 100%;
 }
 
 body {
   font-family: 'Inter', sans-serif;
-  background-color: #F7F7FB;
-  color: #1F2937;
+  color: #0F172A;
+  background-color: #EEF3F8;
+  overflow-x: hidden;
+}
+
+/* Soft pastel aurora behind everything */
+.aurora {
+  position: fixed;
+  inset: -20%;
+  z-index: -2;
+  background:
+    radial-gradient(40% 35% at 12% 15%, rgba(103, 232, 249, 0.45), transparent 70%),
+    radial-gradient(35% 30% at 88% 10%, rgba(110, 231, 183, 0.40), transparent 70%),
+    radial-gradient(45% 40% at 75% 88%, rgba(186, 230, 253, 0.55), transparent 70%),
+    radial-gradient(30% 30% at 8% 92%, rgba(254, 215, 170, 0.40), transparent 70%);
+  filter: blur(30px);
+  animation: aurora-drift 20s ease-in-out infinite alternate;
+}
+
+/* Faint futuristic grid */
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 25%, black 25%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 25%, black 25%, transparent 75%);
+}
+
+@keyframes aurora-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(3%, -2%) scale(1.08); }
+}
+
+/* Light glassmorphism */
+.glass {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.58));
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 12px 32px -14px rgba(15, 23, 42, 0.18);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 1);
+  box-shadow: 0 30px 80px -20px rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.neon-text {
+  background: linear-gradient(90deg, #0E7490, #047857);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* White text on these dark teal/green tones passes WCAG AA (> 4.5:1) */
+.neon-button {
+  background: linear-gradient(90deg, #0E7490, #047857);
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px -8px rgba(14, 116, 144, 0.55);
+}
+.neon-button:hover {
+  box-shadow: 0 12px 32px -8px rgba(14, 116, 144, 0.7);
+}
+
+/* Clear keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid #0E7490;
+  outline-offset: 2px;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.animate-toast { animation: toast-in 200ms ease-out; }
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.97) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-pop { animation: pop-in 180ms ease-out; }
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
