@@ -19,6 +19,7 @@ What you build, starting at M4:
 - The "Copy as Prompt Context" button (the demo's hero moment).
 - And everything else through M13.
 
+
 ## Quick start
 
 ```bash
@@ -101,3 +102,5 @@ Once M9 (`context`) is done, keep the Context field of each real task up to date
 ---
 
 *UXDM Hackathon 2026 · Prof. Dr. Ignacio Alvarez*
+
+Team: Gauri,
