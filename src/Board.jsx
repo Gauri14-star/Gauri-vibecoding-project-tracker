@@ -1,9 +1,9 @@
-// Kanban board (M4 data-model, M5 crud-modal, M6 tag-style, M7 task-owner, M8 due-tint).
+// Kanban board (M4 data-model, M5 crud-modal, M6 tag-style, M7 task-owner, M8 due-tint, M10 copy-context).
 import TypeBadge, { TYPE_STYLES } from './TypeBadge.jsx';
 import { Avatar } from './TeamStrip.jsx';
 import { getDueState, DUE_STYLES } from './dueTint.js';
 
-function TaskCard({ task, team, onOpen, onHandoff, highlighted }) {
+function TaskCard({ task, team, onOpen, onHandoff, onCopy, highlighted }) {
   const style = TYPE_STYLES[task.type] || TYPE_STYLES.feature;
   const due = getDueState(task);
   const dueStyle = DUE_STYLES[due.state];
@@ -18,9 +18,21 @@ function TaskCard({ task, team, onOpen, onHandoff, highlighted }) {
         <p className="text-sm font-medium text-text-primary">{task.title}</p>
         <TypeBadge type={task.type} />
       </div>
-      <span className={`mt-2 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ${dueStyle.pill}`}>
-        {due.label}
-      </span>
+      <div className="mt-2 flex items-center justify-between">
+        <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${dueStyle.pill}`}>
+          {due.label}
+        </span>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onCopy(task);
+          }}
+          className="rounded-md bg-brand-primary/10 px-2 py-1 text-[11px] font-semibold text-brand-primary hover:bg-brand-primary hover:text-white"
+        >
+          Copy Context
+        </button>
+      </div>
       <div className="mt-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Avatar name={task.assignee} size="h-8 w-8 text-sm" />
@@ -48,7 +60,7 @@ function TaskCard({ task, team, onOpen, onHandoff, highlighted }) {
   );
 }
 
-export default function Board({ tasks, stages, team, onOpen, onHandoff, highlightId }) {
+export default function Board({ tasks, stages, team, onOpen, onHandoff, onCopy, highlightId }) {
   return (
     <main className="grid grid-cols-4 gap-4">
       {stages.map((stage) => {
@@ -74,6 +86,7 @@ export default function Board({ tasks, stages, team, onOpen, onHandoff, highligh
                     team={team}
                     onOpen={onOpen}
                     onHandoff={onHandoff}
+                    onCopy={onCopy}
                     highlighted={task.id === highlightId}
                   />
                 ))

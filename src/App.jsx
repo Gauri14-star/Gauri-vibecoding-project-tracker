@@ -3,6 +3,7 @@ import Board from './Board.jsx';
 import { SEED_TASKS } from './seedTasks.js';
 import TaskModal from './TaskModal.jsx';
 import TeamStrip, { Toast } from './TeamStrip.jsx';
+import { copyTaskContext } from './copyContext.js';
 
 // The four columns of the board, in render order.
 export const STAGES = [
@@ -57,6 +58,15 @@ export default function App() {
     showToast(`Handed off to ${name}.`, id);
   }
 
+  async function copyContext(task) {
+    try {
+      await copyTaskContext(task);
+      showToast('Context copied! Paste it into your AI chat.', task.id || null);
+    } catch {
+      showToast('Could not copy - please try again.');
+    }
+  }
+
   function saveTask(task) {
     if (task.id) {
       setTasks((prev) => prev.map((t) => (t.id === task.id ? task : t)));
@@ -97,10 +107,9 @@ export default function App() {
         team={TEAM}
         onOpen={setEditing}
         onHandoff={handOff}
+        onCopy={copyContext}
         highlightId={highlightId}
       />
-
-      <Toast message={toast} />
 
       {editing && (
         <TaskModal
@@ -110,8 +119,11 @@ export default function App() {
           onSave={saveTask}
           onDelete={deleteTask}
           onClose={() => setEditing(null)}
+          onCopy={copyContext}
         />
       )}
+
+      <Toast message={toast} />
     </div>
   );
 }

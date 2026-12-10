@@ -1,4 +1,4 @@
-// Add / edit / delete modal (M5 crud-modal) + Context field (M9 task-context).
+// Add / edit / delete modal (M5 crud-modal) + Context field (M9) + Copy Context (M10).
 import { useState } from 'react';
 import TypeBadge, { TYPE_STYLES } from './TypeBadge.jsx';
 import { timeAgo } from './timeAgo.js';
@@ -19,7 +19,7 @@ const EMPTY_TASK = {
   contextUpdatedAt: null,
 };
 
-export default function TaskModal({ task, team, stages, onSave, onDelete, onClose }) {
+export default function TaskModal({ task, team, stages, onSave, onDelete, onClose, onCopy }) {
   const isNew = !task.id;
   const [form, setForm] = useState({ ...EMPTY_TASK, assignee: team[0], ...task });
 
@@ -166,6 +166,13 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
             </button>
           )}
           <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => onCopy(form)}
+              className="rounded-lg bg-brand-primary/10 px-4 py-2 text-sm font-semibold text-brand-primary hover:bg-brand-primary hover:text-white"
+            >
+              Copy Context
+            </button>
             <button
               type="button"
               onClick={onClose}
