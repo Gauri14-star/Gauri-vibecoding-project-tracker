@@ -1,13 +1,16 @@
-// Kanban board with four columns (M4 data-model, M5 crud-modal, M6 tag-style, M7 task-owner).
+// Kanban board (M4 data-model, M5 crud-modal, M6 tag-style, M7 task-owner, M8 due-tint).
 import TypeBadge, { TYPE_STYLES } from './TypeBadge.jsx';
 import { Avatar } from './TeamStrip.jsx';
+import { getDueState, DUE_STYLES } from './dueTint.js';
 
 function TaskCard({ task, team, onOpen, onHandoff, highlighted }) {
   const style = TYPE_STYLES[task.type] || TYPE_STYLES.feature;
+  const due = getDueState(task);
+  const dueStyle = DUE_STYLES[due.state];
   return (
     <div
       onClick={() => onOpen(task)}
-      className={`cursor-pointer rounded-xl border-l-4 bg-surface-card p-4 shadow-sm ring-1 transition hover:shadow-md ${style.stripe} ${
+      className={`cursor-pointer rounded-xl border-l-4 p-4 ${dueStyle.card} shadow-sm ring-1 transition hover:shadow-md ${style.stripe} ${
         highlighted ? 'ring-2 ring-brand-accent' : 'ring-black/5'
       }`}
     >
@@ -15,6 +18,9 @@ function TaskCard({ task, team, onOpen, onHandoff, highlighted }) {
         <p className="text-sm font-medium text-text-primary">{task.title}</p>
         <TypeBadge type={task.type} />
       </div>
+      <span className={`mt-2 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ${dueStyle.pill}`}>
+        {due.label}
+      </span>
       <div className="mt-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Avatar name={task.assignee} size="h-8 w-8 text-sm" />
