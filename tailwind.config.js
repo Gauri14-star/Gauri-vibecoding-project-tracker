@@ -3,7 +3,7 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
-            colors: {
+      colors: {
         brand:   { primary: '#6D28D9', accent: '#8B5CF6' },
         surface: { page: '#F7F7FB', card: '#FFFFFF' },
         text:    { primary: '#1F2937', muted: '#6B7280' },

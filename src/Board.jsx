@@ -1,4 +1,4 @@
-// Kanban board with four columns (M4 data-model).
+// Kanban board with four columns (M4 data-model, M5 crud-modal).
 
 function initials(name) {
   return name
@@ -9,9 +9,12 @@ function initials(name) {
     .toUpperCase();
 }
 
-function TaskCard({ task }) {
+function TaskCard({ task, onOpen }) {
   return (
-    <div className="rounded-xl bg-surface-card p-4 shadow-sm ring-1 ring-black/5">
+    <div
+      onClick={() => onOpen(task)}
+      className="cursor-pointer rounded-xl bg-surface-card p-4 shadow-sm ring-1 ring-black/5 transition hover:shadow-md"
+    >
       <p className="text-sm font-medium text-text-primary">{task.title}</p>
       <div className="mt-3 flex items-center justify-between">
         <span className="text-xs text-text-muted">{task.assignee}</span>
@@ -23,7 +26,7 @@ function TaskCard({ task }) {
   );
 }
 
-export default function Board({ tasks, stages }) {
+export default function Board({ tasks, stages, onOpen }) {
   return (
     <main className="grid grid-cols-4 gap-4">
       {stages.map((stage) => {
@@ -42,7 +45,7 @@ export default function Board({ tasks, stages }) {
                   Nothing here yet. Your next idea goes here.
                 </p>
               ) : (
-                columnTasks.map((task) => <TaskCard key={task.id} task={task} />)
+                columnTasks.map((task) => <TaskCard key={task.id} task={task} onOpen={onOpen} />)
               )}
             </div>
           </section>

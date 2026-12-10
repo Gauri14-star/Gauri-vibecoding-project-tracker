@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import Board from './Board.jsx';
 import { SEED_TASKS } from './seedTasks.js';
+import TaskModal from './TaskModal.jsx';
 
 /**
  * Vibecoding Project Tracker — starter scaffold.
@@ -77,6 +78,23 @@ export function useLocalStorage(key, initialValue) {
 
 export default function App() {
     const [tasks, setTasks] = useLocalStorage('vibetracker.tasks', SEED_TASKS);
+      const [editing, setEditing] = useState(null);
+
+  function saveTask(task) {
+    if (task.id) {
+      setTasks((prev) => prev.map((t) => (t.id === task.id ? task : t)));
+    } else {
+      const today = new Date().toISOString().slice(0, 10);
+      setTasks((prev) => [...prev, { ...task, id: String(Date.now()), createdDate: today }]);
+    }
+    setEditing(null);
+  }
+
+  function deleteTask(id) {
+    if (!window.confirm("Delete this task? This can't be undone.")) return;
+    setTasks((prev) => prev.filter((t) => t.id !== id));
+    setEditing(null);
+  }
   // TODO M4 data-model:
   //   const [tasks, setTasks] = useLocalStorage('vibetracker.tasks', [/* 3-4 seed tasks */]);
   //
@@ -88,16 +106,21 @@ export default function App() {
 
   return (
     <div className="min-h-screen p-6">
-      <header className="mb-6 flex items-end justify-between">
+        <header className="mb-6 flex items-end justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
-            Vibecoding Project Tracker
+          <h1 className="font-heading text-2xl font-bold text-text-primary">
+            VibeBoard
           </h1>
-          <p className="text-sm text-slate-500">
-            {/* Replace this line with your tracker name from PRD §11. */}
-            Starter
+          <p className="text-sm text-text-muted">
+            Track every vibecoding task from prompt to ship.
           </p>
         </div>
+        <button
+          onClick={() => setEditing({})}
+          className="rounded-lg bg-brand-primary px-4 py-2 text-sm font-semibold text-white shadow hover:bg-brand-accent"
+        >
+          + New vibe task
+        </button>
       </header>
 
       {/* TODO M11 project-deliverables: render the Anchor Board (Presentation / Demo / Report / Documentation) above the board. */}
