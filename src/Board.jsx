@@ -1,7 +1,9 @@
 // Kanban board (M4 data-model, M5 crud-modal, M6 tag-style, M7 task-owner, M8 due-tint, M10 copy-context).
 import TypeBadge, { TYPE_STYLES } from './TypeBadge.jsx';
 import { Avatar } from './TeamStrip.jsx';
+import { useState } from 'react';
 import { getDueState, DUE_STYLES } from './dueTint.js';
+import { promptStats } from './PromptTimeline.jsx';
 
 const STAGE_DOTS = {
   todo: 'bg-slate-500',
@@ -19,25 +21,37 @@ function CopyIcon() {
   );
 }
 
-function TaskCard({ task, team, onOpen, onHandoff, onCopy, highlighted }) {
+function TaskCard({ task, team, onOpen, onHandoff, onCopy, onMove, highlighted, dragging, setDragging }) {
   const style = TYPE_STYLES[task.type] || TYPE_STYLES.feature;
   const due = getDueState(task);
   const dueStyle = DUE_STYLES[due.state];
   const done = task.status === 'done';
+  const stats = promptStats(task.prompts);
 
   return (
     <div
       role="button"
       tabIndex={0}
-      aria-label={`Open task: ${task.title}`}
+      draggable
+      aria-label={`Open task: ${task.title}. Use left and right arrow keys to move between columns.`}
+      onDragStart={(e) => {
+        e.dataTransfer.setData('text/plain', task.id);
+        e.dataTransfer.effectAllowed = 'move';
+        setDragging(task.id);
+      }}
+      onDragEnd={() => setDragging(null)}
       onClick={() => onOpen(task)}
       onKeyDown={(e) => {
-        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+        if (e.target !== e.currentTarget) return;
+        if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           onOpen(task);
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          onMove(task.id, e.key === 'ArrowRight' ? 1 : -1);
         }
       }}
-      className={`glass group relative cursor-pointer overflow-hidden rounded-2xl p-4 pl-5 transition duration-200 before:absolute before:bottom-3 before:left-0 before:top-3 before:w-[3px] before:rounded-full hover:-translate-y-1 hover:shadow-[0_20px_40px_-15px_rgba(14,116,144,0.35)] ${dueStyle.card} ${style.stripe} ${
+      className={`glass group relative select-none cursor-grab active:cursor-grabbing ${dragging === task.id ? 'scale-[0.98] opacity-50' : ''} overflow-hidden rounded-2xl p-4 pl-5 transition duration-200 before:absolute before:bottom-3 before:left-0 before:top-3 before:w-[3px] before:rounded-full hover:-translate-y-1 hover:shadow-[0_20px_40px_-15px_rgba(14,116,144,0.35)] ${dueStyle.card} ${style.stripe} ${
         highlighted ? 'ring-2 ring-brand-accent' : ''
       }`}
     >
@@ -51,6 +65,12 @@ function TaskCard({ task, team, onOpen, onHandoff, onCopy, highlighted }) {
       </p>
       {task.description && (
         <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-text-muted">{task.description}</p>
+      )}
+      {stats.total > 0 && (
+        <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-text-primary ring-1 ring-slate-200">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+          {stats.total} prompts / {stats.worked} worked
+        </p>
       )}
 
       <div className="mt-4 flex items-center justify-between gap-2">
@@ -95,13 +115,46 @@ function TaskCard({ task, team, onOpen, onHandoff, onCopy, highlighted }) {
   );
 }
 
-export default function Board({ tasks, stages, team, onOpen, onHandoff, onCopy, highlightId }) {
+export default function Board({ tasks, stages, team, onOpen, onHandoff, onCopy, onDropTask, highlightId }) {
+  const [dragging, setDragging] = useState(null);
+  const [overStage, setOverStage] = useState(null);
+
+  // Keyboard move: one column left or right.
+  function moveBy(id, step) {
+    const task = tasks.find((t) => t.id === id);
+    const index = stages.findIndex((s) => s.id === task.status);
+    const next = stages[index + step];
+    if (next) onDropTask(id, next.id);
+  }
+
   return (
     <main className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
       {stages.map((stage) => {
         const columnTasks = tasks.filter((t) => t.status === stage.id);
         return (
-          <section key={stage.id} aria-label={`${stage.label} column, ${columnTasks.length} tasks`} className="flex flex-col rounded-3xl border border-white/80 bg-white/40 p-3 backdrop-blur-sm">
+          <section
+            key={stage.id}
+            aria-label={`${stage.label} column, ${columnTasks.length} tasks`}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setOverStage(stage.id);
+            }}
+            onDragLeave={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) setOverStage(null);
+            }}
+            onDrop={(e) => {
+              e.preventDefault();
+              const id = e.dataTransfer.getData('text/plain');
+              setOverStage(null);
+              setDragging(null);
+              if (id) onDropTask(id, stage.id);
+            }}
+            className={`flex flex-col rounded-3xl border p-3 backdrop-blur-sm transition ${
+              overStage === stage.id
+                ? 'border-brand-primary bg-cyan-50/70 ring-4 ring-brand-primary/20'
+                : 'border-white/80 bg-white/40'
+            }`}
+          >
             <h2 className="mb-3 flex items-center justify-between px-2 pt-1">
               <span className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-text-primary">
                 <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${STAGE_DOTS[stage.id]}`} />
@@ -114,7 +167,7 @@ export default function Board({ tasks, stages, team, onOpen, onHandoff, onCopy, 
             <div className="flex min-h-[120px] flex-col gap-3">
               {columnTasks.length === 0 ? (
                 <p className="flex flex-1 items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 p-6 text-center font-mono text-[11px] text-text-muted">
-                  Nothing here yet. Your next idea goes here.
+                  {overStage === stage.id ? 'Drop it here' : 'Nothing here yet. Your next idea goes here.'}
                 </p>
               ) : (
                 columnTasks.map((task) => (
@@ -125,6 +178,9 @@ export default function Board({ tasks, stages, team, onOpen, onHandoff, onCopy, 
                     onOpen={onOpen}
                     onHandoff={onHandoff}
                     onCopy={onCopy}
+                    onMove={moveBy}
+                    dragging={dragging}
+                    setDragging={setDragging}
                     highlighted={task.id === highlightId}
                   />
                 ))

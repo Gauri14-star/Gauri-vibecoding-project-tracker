@@ -1,7 +1,8 @@
-// Add / edit / delete modal (M5 crud-modal) + Context field (M9) + Copy Context (M10).
+// Add / edit / delete modal (M5 crud-modal) + Context field (M9) + Copy Context (M10) + Prompt Timeline (M12).
 import { useState, useEffect } from 'react';
 import TypeBadge, { TYPE_STYLES } from './TypeBadge.jsx';
 import { timeAgo } from './timeAgo.js';
+import PromptTimeline from './PromptTimeline.jsx';
 
 const AI_TOOLS = ['Claude', 'ChatGPT', 'Cursor', 'Lovable', 'Replit', 'Other'];
 
@@ -17,6 +18,7 @@ const EMPTY_TASK = {
   context: CONTEXT_TEMPLATE,
   contextTool: null,
   contextUpdatedAt: null,
+  prompts: [],
 };
 
 export default function TaskModal({ task, team, stages, onSave, onDelete, onClose, onCopy }) {
@@ -168,6 +170,8 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
               </select>
             </div>
           </div>
+
+          <PromptTimeline prompts={form.prompts || []} onChange={(list) => update('prompts', list)} />
         </div>
 
         <div className="mt-6 flex items-center justify-between">

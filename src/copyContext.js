@@ -14,8 +14,16 @@ export function buildContextBlock(task) {
     '## Context',
     task.context || '(none)',
     '',
-    'Please help me continue this task.',
   ];
+  const prompts = task.prompts || [];
+  if (prompts.length) {
+    lines.push('## Prompts tried so far');
+    prompts.forEach((p, i) => {
+      lines.push(`${i + 1}. [${p.outcome === 'worked' ? 'worked' : 'did not work'}] (${p.tool}) ${p.text}`);
+    });
+    lines.push('');
+  }
+  lines.push('Please help me continue this task.');
   return lines.join('\n');
 }
 

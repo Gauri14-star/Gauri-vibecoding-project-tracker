@@ -5,6 +5,7 @@ import TaskModal from './TaskModal.jsx';
 import TeamStrip, { Toast } from './TeamStrip.jsx';
 import { copyTaskContext } from './copyContext.js';
 import AnchorBoard, { DEFAULT_ANCHORS } from './AnchorBoard.jsx';
+import { launchConfetti } from './confetti.js';
 
 // The four columns of the board, in render order.
 export const STAGES = [
@@ -67,6 +68,20 @@ export default function App() {
     showToast(`Handed off to ${name}.`, id);
   }
 
+  // Drag and drop / keyboard move (M12 secret-sauce).
+  function moveTask(id, status) {
+    const task = tasks.find((t) => t.id === id);
+    if (!task || task.status === status) return;
+    setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, status } : t)));
+    const label = STAGES.find((s) => s.id === status).label;
+    if (status === 'done') {
+      launchConfetti();
+      showToast(`Shipped! "${task.title}" is done.`, id);
+    } else {
+      showToast(`Moved to ${label}.`, id);
+    }
+  }
+
   async function copyContext(task) {
     try {
       await copyTaskContext(task);
@@ -78,6 +93,8 @@ export default function App() {
 
   function saveTask(task) {
     if (task.id) {
+      const before = tasks.find((t) => t.id === task.id);
+      if (before && before.status !== 'done' && task.status === 'done') launchConfetti();
       setTasks((prev) => prev.map((t) => (t.id === task.id ? task : t)));
     } else {
       const today = new Date().toISOString().slice(0, 10);
@@ -149,6 +166,7 @@ export default function App() {
         onOpen={setEditing}
         onHandoff={handOff}
         onCopy={copyContext}
+        onDropTask={moveTask}
         highlightId={highlightId}
       />
 
