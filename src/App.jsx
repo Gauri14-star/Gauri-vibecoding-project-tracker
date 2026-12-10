@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import Board from './Board.jsx';
+import { SEED_TASKS } from './seedTasks.js';
 
 /**
  * Vibecoding Project Tracker — starter scaffold.
@@ -44,7 +46,7 @@ export const STAGES = [
 
 // Replace these placeholders with your name and your AI teammates from PRD §8 before M4.
 // They become the only valid values for `Task.assignee`.
-export const TEAM = ['Your name', 'AI teammate 1', 'AI teammate 2'];
+export const TEAM = ['Gauri', 'Claude', 'GitHub Copilot'];
 
 /**
  * A tiny localStorage hook — survives reloads, no library needed.
@@ -74,6 +76,7 @@ export function useLocalStorage(key, initialValue) {
 }
 
 export default function App() {
+    const [tasks, setTasks] = useLocalStorage('vibetracker.tasks', SEED_TASKS);
   // TODO M4 data-model:
   //   const [tasks, setTasks] = useLocalStorage('vibetracker.tasks', [/* 3-4 seed tasks */]);
   //
@@ -109,9 +112,7 @@ export default function App() {
           Add a "+" button that opens a modal with every Task field.
           Clicking a card should open the same modal in edit mode.
       */}
-      <main className="flex h-64 items-center justify-center rounded-lg border-2 border-dashed border-slate-300 text-slate-400">
-        Build the four-column board here · M4
-      </main>
+            <Board tasks={tasks} stages={STAGES} />
     </div>
   );
 }
