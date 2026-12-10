@@ -145,7 +145,7 @@ Fill in:
 
 - **Tracker name:** VibeBoard
 - **Tagline (one sentence):** Track every vibecoding task from prompt to ship.
-- **Tracker URL after deploy:** Will be added after deploy
+- **Tracker URL after deploy:** https://gauri-vibecoding-project-tracker.vercel.app/
 
 ## 12. Out of scope (do not build)
 
