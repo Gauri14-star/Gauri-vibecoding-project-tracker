@@ -429,6 +429,25 @@ export default function MochiBuddy({ tasks = [] }) {
           react(isNew ? 'curious' : 'happy', 1200);
           sounds.pop();
           say(isNew ? 'Ooh, a new task! What should we fetch?' : `Let's look at "${title}".`, 2600);
+        } else if (type === 'replay-start') {
+          perched.current = true;
+          tipsShown.current = new Set(['f-title', 'f-due', 'f-time', 'f-context', 'f-tool', 'f-prompt']);
+          setIsPerched(true);
+          react('happy', 1200);
+          sounds.pop();
+          say('Rewinding your vibe! Grab some popcorn.', 2600);
+        } else if (type === 'replay-ship') {
+          react('jump', 700);
+          sounds.pop();
+        } else if (type === 'replay-end') {
+          react('happy', 1800);
+          sounds.happy();
+          say("That's your story so far. Good human!", 3200);
+        } else if (type === 'replay-close') {
+          if (!perched.current) return;
+          perched.current = false;
+          setIsPerched(false);
+          speed.current = 9;
         } else if (type === 'modal-close') {
           if (!perched.current) return;
           perched.current = false;

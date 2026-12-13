@@ -8,6 +8,8 @@ import WeekCalendar from './WeekCalendar.jsx';
 import TeamPage from './TeamPage.jsx';
 import InsightsPage from './InsightsPage.jsx';
 import LiveViewers from './LiveViewers.jsx';
+import VibeReplay from './VibeReplay.jsx';
+import { logMove } from './history.js';
 import Icon from './Icons.jsx';
 import { copyTaskContext } from './copyContext.js';
 import AnchorBoard, { DEFAULT_ANCHORS } from './AnchorBoard.jsx';
@@ -52,6 +54,7 @@ export function useLocalStorage(key, initialValue) {
 export default function App() {
   const [tasks, setTasks] = useLocalStorage('fetchpup.tasks', SEED_TASKS);
   const [editing, setEditing] = useState(null);
+  const [replaying, setReplaying] = useState(false);
   const [anchors, setAnchors] = useLocalStorage('vibetracker.anchors', DEFAULT_ANCHORS);
   const [page, setPage] = useState('board');
 
@@ -78,6 +81,8 @@ export default function App() {
 
   // Drag and drop / keyboard move (M12 secret-sauce).
   function moveTask(id, status) {
+    const prev = tasks.find((t) => t.id === id);
+    if (prev) logMove(id, prev.status, status);
     const task = tasks.find((t) => t.id === id);
     if (!task || task.status === status) return;
     setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, status } : t)));
@@ -116,6 +121,7 @@ export default function App() {
   function saveTask(task) {
     if (task.id) {
       const before = tasks.find((t) => t.id === task.id);
+      if (before) logMove(task.id, before.status, task.status);
       if (before && before.status !== 'done' && task.status === 'done') {
         launchConfetti();
         mochi('done', { title: task.title });
@@ -181,7 +187,7 @@ export default function App() {
             <div className="flex flex-col gap-6">
               <ProjectCards team={TEAM} tasks={tasks} />
               <StatusCards tasks={tasks} stages={STAGES} onOpen={setEditing} onDropTask={moveTask} />
-              <WeekCalendar tasks={tasks} onOpen={setEditing} />
+              <WeekCalendar tasks={tasks} onOpen={setEditing} onReplay={() => setReplaying(true)} />
             </div>
           )}
 
@@ -205,6 +211,7 @@ export default function App() {
         />
       )}
 
+      {replaying && <VibeReplay tasks={tasks} stages={STAGES} onClose={() => setReplaying(false)} />}
       <MochiBuddy tasks={tasks} />
     </div>
   );

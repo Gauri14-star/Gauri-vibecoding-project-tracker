@@ -73,7 +73,7 @@ function EventBlock({ task, onOpen, style }) {
   );
 }
 
-export default function WeekCalendar({ tasks, onOpen }) {
+export default function WeekCalendar({ tasks, onOpen, onReplay }) {
   const [view, setView] = useState('week');
   const [offset, setOffset] = useState(0);
   const [now, setNow] = useState(new Date());
@@ -113,7 +113,17 @@ export default function WeekCalendar({ tasks, onOpen }) {
   return (
     <section aria-label="Task Management calendar">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-[22px] font-semibold text-[#1F2937]">Task Management</h2>
+        <div className="flex items-center gap-3">
+          <h2 className="text-[22px] font-semibold text-[#1F2937]">Task Management</h2>
+          {onReplay && (
+            <button type="button" onClick={onReplay} title="Watch your board's history as a time-lapse" className="neon-button flex items-center gap-1.5 rounded-full py-1.5 pl-2.5 pr-3.5 text-[13px] font-semibold shadow-[0_6px_14px_-8px_rgba(87,108,235,0.9)]">
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+                <path d="M8 5l11 7-11 7z" />
+              </svg>
+              Vibe Replay
+            </button>
+          )}
+        </div>
         <div className="flex items-center gap-2">
           <button type="button" aria-label="Previous" onClick={() => setOffset((o) => o - 1)} className="rounded-full bg-white p-2 text-[#6B7280] shadow-sm hover:text-[#1F2937]">
             <Icon name="chevronLeft" className="h-4 w-4" />
