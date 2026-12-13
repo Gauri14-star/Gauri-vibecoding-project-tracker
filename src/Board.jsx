@@ -7,7 +7,7 @@ import { promptStats } from './PromptTimeline.jsx';
 
 const STAGE_DOTS = {
   todo: 'bg-slate-500',
-  'in-progress': 'bg-cyan-600',
+  'in-progress': 'bg-brand-primary',
   review: 'bg-amber-500',
   done: 'bg-emerald-600',
 };
@@ -51,7 +51,7 @@ function TaskCard({ task, team, onOpen, onHandoff, onCopy, onMove, highlighted, 
           onMove(task.id, e.key === 'ArrowRight' ? 1 : -1);
         }
       }}
-      className={`glass group relative select-none cursor-grab active:cursor-grabbing ${dragging === task.id ? 'scale-[0.98] opacity-50' : ''} overflow-hidden rounded-2xl p-4 pl-5 transition duration-200 before:absolute before:bottom-3 before:left-0 before:top-3 before:w-[3px] before:rounded-full hover:-translate-y-1 hover:shadow-[0_20px_40px_-15px_rgba(14,116,144,0.35)] ${dueStyle.card} ${style.stripe} ${
+      className={`glass group relative select-none cursor-grab active:cursor-grabbing ${dragging === task.id ? 'scale-[0.98] opacity-50' : ''} overflow-hidden rounded-2xl p-4 pl-5 transition duration-200 before:absolute before:bottom-3 before:left-0 before:top-3 before:w-[3px] before:rounded-full hover:-translate-y-1 hover:shadow-[0_20px_40px_-15px_rgba(91,91,214,0.35)] ${dueStyle.card} ${style.stripe} ${
         highlighted ? 'ring-2 ring-brand-accent' : ''
       }`}
     >
@@ -83,7 +83,7 @@ function TaskCard({ task, team, onOpen, onHandoff, onCopy, onMove, highlighted, 
             onKeyDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
             onChange={(e) => onHandoff(task.id, e.target.value)}
-            className="min-w-0 max-w-[120px] cursor-pointer truncate rounded-lg border-0 bg-transparent py-1 pl-1 pr-6 text-xs font-medium text-text-primary hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-primary/30"
+            className="min-w-[92px] max-w-[130px] cursor-pointer truncate rounded-lg border-0 bg-transparent py-1 pl-1 pr-6 text-xs font-medium text-text-primary hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-primary/30"
           >
             <option value="" disabled>
               {task.assignee}
@@ -105,10 +105,10 @@ function TaskCard({ task, team, onOpen, onHandoff, onCopy, onMove, highlighted, 
             e.stopPropagation();
             onCopy(task);
           }}
-          className="flex shrink-0 items-center gap-1 rounded-lg border border-brand-primary/30 bg-cyan-50 px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand-primary transition hover:bg-brand-primary hover:text-white"
+          className="flex shrink-0 items-center gap-1 rounded-lg border border-brand-primary/30 bg-[#EEF0FF] px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand-primary transition hover:bg-brand-primary hover:text-white"
         >
           <CopyIcon />
-          Copy Context
+          Copy
         </button>
       </div>
     </div>
@@ -151,8 +151,8 @@ export default function Board({ tasks, stages, team, onOpen, onHandoff, onCopy, 
             }}
             className={`flex flex-col rounded-3xl border p-3 backdrop-blur-sm transition ${
               overStage === stage.id
-                ? 'border-brand-primary bg-cyan-50/70 ring-4 ring-brand-primary/20'
-                : 'border-white/80 bg-white/40'
+                ? 'border-brand-primary bg-[#EEF0FF] ring-4 ring-brand-primary/20'
+                : 'border-[#ECEEFB] bg-[#F8F9FF]'
             }`}
           >
             <h2 className="mb-3 flex items-center justify-between px-2 pt-1">

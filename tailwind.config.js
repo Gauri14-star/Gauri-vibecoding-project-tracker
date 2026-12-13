@@ -4,14 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand:   { primary: '#0E7490', accent: '#047857' },
-        surface: { page: '#EEF3F8', card: '#FFFFFF' },
-        text:    { primary: '#0F172A', muted: '#475569' },
-        type:    { feature: '#0369A1', bug: '#BE123C' },
-        due:     { safe: '#047857', warning: '#B45309', overdue: '#B91C1C', neutral: '#475569' },
+        brand:   { primary: '#5B5DC1', accent: '#6366F1' },
+        surface: { page: '#F4F7FE', card: '#FFFFFF' },
+        text:    { primary: '#1F2937', muted: '#6B7280' },
+        type:    { feature: '#3B5BDB', bug: '#C2255C' },
+        due:     { safe: '#2B8A3E', warning: '#B35C00', overdue: '#C92A2A', neutral: '#5B5F7A' },
+        pastel:  { purple: '#7048E8', blue: '#3B5BDB', amber: '#FFC94D', pink: '#D6336C' },
       },
       fontFamily: {
-        heading: ['"Space Grotesk"', 'sans-serif'],
+        heading: ['Inter', 'sans-serif'],
         sans:    ['Inter', 'sans-serif'],
         mono:    ['"JetBrains Mono"', 'monospace'],
       },

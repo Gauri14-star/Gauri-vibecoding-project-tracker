@@ -1,8 +1,14 @@
 import { useState, useEffect } from 'react';
-import Board from './Board.jsx';
 import { SEED_TASKS } from './seedTasks.js';
 import TaskModal from './TaskModal.jsx';
-import TeamStrip, { Toast } from './TeamStrip.jsx';
+import { Toast } from './TeamStrip.jsx';
+import Sidebar from './Sidebar.jsx';
+import ProjectCards from './ProjectCards.jsx';
+import StatusCards from './StatusCards.jsx';
+import WeekCalendar from './WeekCalendar.jsx';
+import TeamPage from './TeamPage.jsx';
+import InsightsPage from './InsightsPage.jsx';
+import Icon from './Icons.jsx';
 import { copyTaskContext } from './copyContext.js';
 import AnchorBoard, { DEFAULT_ANCHORS } from './AnchorBoard.jsx';
 import { launchConfetti } from './confetti.js';
@@ -41,11 +47,12 @@ export function useLocalStorage(key, initialValue) {
 }
 
 export default function App() {
-  const [tasks, setTasks] = useLocalStorage('vibetracker.tasks.demo', SEED_TASKS);
+  const [tasks, setTasks] = useLocalStorage('fetchpup.tasks', SEED_TASKS);
   const [editing, setEditing] = useState(null);
   const [toast, setToast] = useState('');
   const [highlightId, setHighlightId] = useState(null);
   const [anchors, setAnchors] = useLocalStorage('vibetracker.anchors', DEFAULT_ANCHORS);
+  const [page, setPage] = useState('board');
 
   function updateAnchor(id, url) {
     setAnchors((prev) => prev.map((a) => (a.id === id ? { ...a, url } : a)));
@@ -109,66 +116,59 @@ export default function App() {
     setEditing(null);
   }
 
+  const titles = {
+    board: 'Project Tracker',
+    insights: 'AI Insights',
+    deliverables: 'Deliverables',
+    team: 'Team',
+  };
+
+  const roundBtn = 'relative flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#374151] shadow-[0_4px_14px_-8px_rgba(80,80,160,0.4)] hover:text-[#1F2937]';
+
   return (
-    <div className="mx-auto min-h-screen max-w-[1440px] px-6 py-8">
-      <div className="aurora" />
-      <div className="grid-overlay" />
+    <div className="min-h-screen p-4 lg:p-10">
+      <div className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-[1440px] overflow-hidden rounded-[40px] bg-surface-page shadow-[0_40px_80px_-30px_rgba(60,60,160,0.55)]">
+        <Sidebar
+          page={page}
+          onNavigate={setPage}
+          badges={{ deliverables: `${anchors.filter((a) => a.url).length}/${anchors.length}`, team: TEAM.length }}
+        />
 
-      <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-white bg-white/80 shadow-md backdrop-blur">
-            <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-cyan-200/60 to-emerald-200/60 blur-md" />
-            <svg viewBox="0 0 24 24" className="relative h-6 w-6 text-brand-primary" fill="currentColor" aria-hidden="true">
-              <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" />
-            </svg>
-          </div>
-          <div>
-            <h1 className="font-heading text-3xl font-bold tracking-tight text-text-primary">
-              <span className="neon-text">Vibe</span>Board
-            </h1>
-            <p className="font-mono text-xs text-text-muted">track every vibecoding task / prompt -&gt; ship</p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-4">
-          <div className="glass hidden items-center gap-3 rounded-2xl px-4 py-2.5 sm:flex">
-            <div className="text-right">
-              <p className="font-mono text-lg font-bold leading-none text-text-primary">{progress}%</p>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-text-muted">
-                {doneCount}/{tasks.length} shipped
-              </p>
+        <main className="scroll-thin min-w-0 flex-1 overflow-y-auto px-7 py-8">
+          <header className="mb-6 flex items-center justify-between gap-4">
+            <h1 className="text-[24px] font-semibold text-[#1F2937]">{titles[page]}</h1>
+            <div className="flex items-center gap-3">
+              <button type="button" onClick={() => setEditing({})} aria-label="New task" title="New task" className={roundBtn}>
+                <Icon name="plus" className="h-5 w-5" strokeWidth={2.2} />
+              </button>
+              <button type="button" aria-label="Settings" title="Settings" className={roundBtn}>
+                <Icon name="settings" className="h-5 w-5" />
+              </button>
+              <button type="button" aria-label="Help" title="Help" className={roundBtn}>
+                <Icon name="help" className="h-5 w-5" />
+              </button>
+              <button type="button" aria-label="Notifications" title="Notifications" className={roundBtn}>
+                <Icon name="bell" className="h-5 w-5" />
+                <span aria-hidden="true" className="absolute right-3 top-2.5 h-2 w-2 rounded-full bg-[#F05A4A] ring-2 ring-white" />
+              </button>
             </div>
-            <div
-              className="h-9 w-9 rounded-full "
-              style={{ background: `conic-gradient(#0E7490, #047857 ${progress * 3.6}deg, #CBD5E1 0deg)` }}
-            >
-              <div className="m-[4px] h-[28px] w-[28px] rounded-full bg-white" />
+          </header>
+
+          {page === 'board' && (
+            <div className="flex flex-col gap-6">
+              <ProjectCards team={TEAM} tasks={tasks} />
+              <StatusCards tasks={tasks} stages={STAGES} onOpen={setEditing} onDropTask={moveTask} />
+              <WeekCalendar tasks={tasks} onOpen={setEditing} />
             </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => setEditing({})}
-            className="neon-button rounded-2xl px-5 py-3 text-sm font-bold transition hover:-translate-y-0.5"
-          >
-            + New vibe task
-          </button>
-        </div>
-      </header>
+          )}
 
-      <AnchorBoard anchors={anchors} onChange={updateAnchor} />
+          {page === 'insights' && <InsightsPage tasks={tasks} team={TEAM} />}
 
-      <TeamStrip team={TEAM} tasks={tasks} />
+          {page === 'deliverables' && <AnchorBoard anchors={anchors} onChange={updateAnchor} />}
 
-      <Board
-        tasks={tasks}
-        stages={STAGES}
-        team={TEAM}
-        onOpen={setEditing}
-        onHandoff={handOff}
-        onCopy={copyContext}
-        onDropTask={moveTask}
-        highlightId={highlightId}
-      />
+          {page === 'team' && <TeamPage team={TEAM} tasks={tasks} />}
+        </main>
+      </div>
 
       {editing && (
         <TaskModal

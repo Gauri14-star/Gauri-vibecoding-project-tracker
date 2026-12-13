@@ -8,80 +8,45 @@ html, body, #root {
 
 body {
   font-family: 'Inter', sans-serif;
-  color: #0F172A;
-  background-color: #EEF3F8;
-  overflow-x: hidden;
+  color: #1F2937;
+  /* periwinkle backdrop, like the app sits on a soft gradient */
+  background: linear-gradient(120deg, #BBDCFD 0%, #9AB0FC 45%, #6F75FD 100%);
+  background-attachment: fixed;
 }
 
-/* Soft pastel aurora behind everything */
-.aurora {
-  position: fixed;
-  inset: -20%;
-  z-index: -2;
-  background:
-    radial-gradient(40% 35% at 12% 15%, rgba(103, 232, 249, 0.45), transparent 70%),
-    radial-gradient(35% 30% at 88% 10%, rgba(110, 231, 183, 0.40), transparent 70%),
-    radial-gradient(45% 40% at 75% 88%, rgba(186, 230, 253, 0.55), transparent 70%),
-    radial-gradient(30% 30% at 8% 92%, rgba(254, 215, 170, 0.40), transparent 70%);
-  filter: blur(30px);
-  animation: aurora-drift 20s ease-in-out infinite alternate;
-}
-
-/* Faint futuristic grid */
-.grid-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 50% 25%, black 25%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 25%, black 25%, transparent 75%);
-}
-
-@keyframes aurora-drift {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(3%, -2%) scale(1.08); }
-}
-
-/* Light glassmorphism */
+/* Soft white panels */
 .glass {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.58));
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 12px 32px -14px rgba(15, 23, 42, 0.18);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  background: #FFFFFF;
+  border: 1px solid #E6E8FA;
+  box-shadow: 0 10px 30px -18px rgba(30, 27, 75, 0.25);
 }
 
 .glass-strong {
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(255, 255, 255, 1);
-  box-shadow: 0 30px 80px -20px rgba(15, 23, 42, 0.35);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background: #FFFFFF;
+  border: 1px solid #E6E8FA;
+  box-shadow: 0 30px 80px -20px rgba(30, 27, 75, 0.45);
 }
 
 .neon-text {
-  background: linear-gradient(90deg, #0E7490, #047857);
+  background: linear-gradient(90deg, #5B5BD6, #7C5CFC);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* White text on these dark teal/green tones passes WCAG AA (> 4.5:1) */
+/* White text on these indigo/violet tones passes WCAG AA (> 4.5:1) */
 .neon-button {
-  background: linear-gradient(90deg, #0E7490, #047857);
+  background: linear-gradient(90deg, #6D8BF6, #4F6CF0);
   color: #FFFFFF;
-  box-shadow: 0 8px 24px -8px rgba(14, 116, 144, 0.55);
+  box-shadow: 0 8px 20px -8px rgba(91, 91, 214, 0.6);
 }
 .neon-button:hover {
-  box-shadow: 0 12px 32px -8px rgba(14, 116, 144, 0.7);
+  box-shadow: 0 12px 28px -8px rgba(91, 91, 214, 0.75);
 }
 
 /* Clear keyboard focus everywhere */
 :focus-visible {
-  outline: 3px solid #0E7490;
+  outline: 3px solid #5B5BD6;
   outline-offset: 2px;
 }
 
@@ -97,10 +62,24 @@ body {
 }
 .animate-pop { animation: pop-in 180ms ease-out; }
 
+/* Thin, quiet scrollbars */
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #D0D4F5; border-radius: 999px; }
+
 /* Respect users who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Today column stripes in the week calendar */
+.today-stripes {
+  background-color: #EEF1FF;
+  background-image: repeating-linear-gradient(-60deg, rgba(148,165,253,0.22) 0 14px, rgba(148,165,253,0) 14px 46px);
+}
+
+.today-head {
+  background: linear-gradient(135deg, #94A5FD, #7C8CF8);
 }

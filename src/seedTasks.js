@@ -15,6 +15,7 @@ export const SEED_TASKS = [
   // ---------- To Do ----------
   {
     id: 't1',
+    time: '09:00',
     title: 'Dark/light contrast audit',
     description: 'Run every text color through a WCAG checker and fix anything under 4.5:1.',
     type: 'feature',
@@ -29,6 +30,7 @@ export const SEED_TASKS = [
   },
   {
     id: 't2',
+    time: '10:30',
     title: 'Export board as Markdown',
     description: 'One button that downloads all tasks + contexts as a .md file for the Vibe Coding History deliverable.',
     type: 'feature',
@@ -43,6 +45,7 @@ export const SEED_TASKS = [
   },
   {
     id: 't3',
+    time: '13:00',
     title: 'Date picker shows wrong day in Safari',
     description: 'Due date is off by one in Safari because of timezone parsing.',
     type: 'bug',
@@ -59,6 +62,7 @@ export const SEED_TASKS = [
   // ---------- In Progress ----------
   {
     id: 't4',
+    time: '09:30',
     title: 'Drag and drop between columns',
     description: 'Cards can be dragged to any column. Dropping into Done fires confetti. Must also work with the keyboard.',
     type: 'feature',
@@ -109,6 +113,7 @@ Add a glowing drop-zone highlight on the column you hover over.`,
   },
   {
     id: 't5',
+    time: '11:00',
     title: 'Mobile layout breaks under 640px',
     description: 'Columns overflow horizontally on phones; cards are cut off.',
     type: 'bug',
@@ -138,6 +143,7 @@ Stack columns: grid-cols-1 md:grid-cols-2 xl:grid-cols-4.`,
   },
   {
     id: 't6',
+    time: '14:00',
     title: 'Prompt Timeline on every task',
     description: 'Log each prompt, the AI tool, and whether it worked. Show "3 prompts / 2 worked" on the card.',
     type: 'feature',
@@ -162,6 +168,7 @@ Stack columns: grid-cols-1 md:grid-cols-2 xl:grid-cols-4.`,
   // ---------- Review ----------
   {
     id: 't7',
+    time: '09:00',
     title: 'Copy Context button',
     description: 'Copies title, description, context and prompt history as clean Markdown for any AI chat.',
     type: 'feature',
@@ -191,6 +198,7 @@ Stack columns: grid-cols-1 md:grid-cols-2 xl:grid-cols-4.`,
   },
   {
     id: 't8',
+    time: '15:00',
     title: 'Toast hides behind the modal',
     description: 'The "Context copied" toast appears under the dark overlay.',
     type: 'bug',
@@ -205,6 +213,7 @@ Stack columns: grid-cols-1 md:grid-cols-2 xl:grid-cols-4.`,
   },
   {
     id: 't9',
+    time: '10:00',
     title: 'Deliverables anchor board',
     description: 'Four pinned slots (Presentation, Demo, Report, Documentation) with a status dot.',
     type: 'feature',
@@ -221,6 +230,7 @@ Stack columns: grid-cols-1 md:grid-cols-2 xl:grid-cols-4.`,
   // ---------- Done ----------
   {
     id: 't10',
+    time: '09:30',
     title: 'PRD and design system',
     description: 'Filled PRD.md and DESIGN.md, colors moved into tailwind.config.js.',
     type: 'feature',
@@ -235,6 +245,7 @@ Stack columns: grid-cols-1 md:grid-cols-2 xl:grid-cols-4.`,
   },
   {
     id: 't11',
+    time: '12:00',
     title: 'Kanban board with four columns',
     description: 'To Do, In Progress, Review, Done with seeded tasks.',
     type: 'feature',
@@ -249,6 +260,7 @@ Stack columns: grid-cols-1 md:grid-cols-2 xl:grid-cols-4.`,
   },
   {
     id: 't12',
+    time: '14:30',
     title: 'Tailwind colors not loading',
     description: 'Custom tokens were invisible until the dev server was restarted.',
     type: 'bug',

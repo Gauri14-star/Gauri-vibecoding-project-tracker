@@ -143,9 +143,9 @@ Keep the Context field of each real task up to date as you work. By the end of t
 
 Fill in:
 
-- **Tracker name:** VibeBoard
-- **Tagline (one sentence):** Track every vibecoding task from prompt to ship.
-- **Tracker URL after deploy:** https://gauri-vibecoding-project-tracker.vercel.app/
+- **Tracker name:** FetchPup (renamed from VibeBoard after the hackathon)
+- **Tagline (one sentence):** The AI-aware project dashboard that remembers what your AI forgot.
+- **Tracker URL after deploy:** Will be added after deploy
 
 ## 12. Out of scope (do not build)
 

@@ -48,7 +48,7 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
     onSave({ ...form, dueDate: form.dueDate || null });
   }
 
-  const label = 'mb-1 block font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-text-muted';
+  const label = 'mb-1 block text-[12px] font-medium text-text-muted';
   const input =
     'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-text-primary placeholder:text-slate-500 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20';
 
@@ -136,6 +136,17 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
                 onChange={(e) => update('dueDate', e.target.value)}
               />
             </div>
+            <div>
+              <label htmlFor="f-time" className={label}>Time (calendar)</label>
+              <input
+                id="f-time"
+                type="time"
+                step="1800"
+                className={input}
+                value={form.time || ''}
+                onChange={(e) => update('time', e.target.value)}
+              />
+            </div>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3">
@@ -190,7 +201,7 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
             <button
               type="button"
               onClick={() => onCopy(form)}
-              className="rounded-xl border border-brand-primary/30 bg-cyan-50 px-4 py-2 text-sm font-semibold text-brand-primary hover:bg-brand-primary hover:text-white"
+              className="rounded-xl border border-brand-primary/30 bg-[#EEF0FF] px-4 py-2 text-sm font-semibold text-brand-primary hover:bg-brand-primary hover:text-white"
             >
               Copy Context
             </button>

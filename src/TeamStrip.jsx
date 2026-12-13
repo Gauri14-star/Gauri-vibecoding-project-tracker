@@ -1,3 +1,4 @@
+import AvatarArt from './Avatars.jsx';
 // "Who is driving what" strip + handoff toast (M7 task-owner).
 
 export function initials(name) {
@@ -9,27 +10,15 @@ export function initials(name) {
     .toUpperCase();
 }
 
-// One gradient per teammate so owners are recognizable at a glance.
-const AVATAR_COLORS = [
-  'from-cyan-600 to-sky-700',
-  'from-emerald-600 to-teal-700',
-  'from-orange-600 to-rose-700',
-  'from-sky-700 to-indigo-700',
-];
-
-function colorFor(name) {
-  let sum = 0;
-  for (let i = 0; i < name.length; i += 1) sum += name.charCodeAt(i);
-  return AVATAR_COLORS[sum % AVATAR_COLORS.length];
-}
-
-export function Avatar({ name, size = 'h-7 w-7 text-xs' }) {
+export function Avatar({ name, size = 'h-7 w-7 text-xs', ring = 'ring-2 ring-white' }) {
   return (
     <span
       title={name}
-      className={`flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br font-heading font-bold text-white shadow-md ring-2 ring-white ${colorFor(name)} ${size}`}
+      role="img"
+      aria-label={name}
+      className={`flex shrink-0 overflow-hidden rounded-full ${ring} ${size}`}
     >
-      {initials(name)}
+      <AvatarArt name={name} />
     </span>
   );
 }
