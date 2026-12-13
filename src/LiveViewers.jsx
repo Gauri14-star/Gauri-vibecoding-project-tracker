@@ -75,7 +75,7 @@ export default function LiveViewers({ page }) {
         }}
         aria-expanded={open}
         aria-label={`${count} ${count === 1 ? 'person' : 'people'} viewing now. Show who.`}
-        className="flex h-11 items-center gap-2.5 rounded-full bg-white pl-3 pr-4 text-[#374151] shadow-[0_4px_14px_-8px_rgba(80,80,160,0.4)] hover:text-[#1F2937]"
+        title={`${count} viewing now`} className="flex h-11 items-center gap-2.5 rounded-full bg-white pl-3.5 pr-2 text-[#374151] shadow-[0_4px_14px_-8px_rgba(80,80,160,0.4)] hover:text-[#1F2937]"
       >
         <span className="relative flex h-2.5 w-2.5">
           {live && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F05A4A] opacity-60" />}
@@ -85,8 +85,10 @@ export default function LiveViewers({ page }) {
           {sorted.slice(0, 3).map((v) => (
             <ViewerDot key={v.id} v={v} size={28} />
           ))}
+          {count > 3 && (
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#EEF1FF] text-[11px] font-semibold text-[#4F6AF0] ring-2 ring-white">+{count - 3}</span>
+          )}
         </span>
-        <span className="text-[14px] font-medium">{count} watching</span>
       </button>
 
       {open && (
