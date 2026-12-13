@@ -182,7 +182,7 @@ export default function TaskModal({ task, team, stages, onSave, onDelete, onClos
             </div>
           </div>
 
-          <PromptTimeline prompts={form.prompts || []} onChange={(list) => update('prompts', list)} />
+          <PromptTimeline prompts={form.prompts || []} taskType={form.type} onChange={(list) => update('prompts', list)} />
         </div>
 
         <div className="mt-6 flex items-center justify-between">

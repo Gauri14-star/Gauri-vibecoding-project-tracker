@@ -1,5 +1,6 @@
 // AI Scoreboard maths. Pure functions, no React.
 // Works from every prompt logged in the Prompt Timelines of all tasks.
+import { diagnose } from './promptDoctor.js';
 
 // Rank by a smoothed success rate so 1 lucky prompt (1/1 = 100%) does not beat 9/10.
 function smoothed(worked, total) {
@@ -30,6 +31,7 @@ export function buildScoreboard(tasks) {
       const tool = p.tool || 'Other';
       const row = (byTool[tool] ||= { tool, total: 0, worked: 0, solvedTasks: 0, triesToSolve: 0, bug: { total: 0, worked: 0 }, feature: { total: 0, worked: 0 }, firstTry: 0, rescues: 0 });
       row.total += 1;
+      row.scoreSum = (row.scoreSum || 0) + (p.score ?? diagnose(p.text, task.type).score);
       const kind = task.type === 'bug' ? row.bug : row.feature;
       kind.total += 1;
       if (p.outcome === 'worked') {
@@ -52,6 +54,7 @@ export function buildScoreboard(tasks) {
   const rows = Object.values(byTool).map((r) => ({
     ...r,
     rate: r.total ? r.worked / r.total : 0,
+    avgPromptScore: r.total ? Math.round((r.scoreSum || 0) / r.total) : 0,
     avgTries: r.solvedTasks ? r.triesToSolve / r.solvedTasks : null,
     score: smoothed(r.worked, r.total),
     lowData: r.total < 3,
@@ -63,7 +66,7 @@ export function buildScoreboard(tasks) {
 const pct = (x) => `${Math.round(x * 100)}%`;
 
 // Plain-language takeaways for the "Mochi's notes" card.
-export function insights(rows) {
+export function insights(rows, tasks = []) {
   const out = [];
   if (!rows.length) return out;
   const [top] = rows;
@@ -80,6 +83,15 @@ export function insights(rows) {
 
   const struggling = rows.filter((r) => r.total > 0 && r.worked === 0);
   if (struggling.length) out.push(`${struggling.map((r) => r.tool).join(' and ')} ${struggling.length === 1 ? "hasn't" : "haven't"} worked yet. Try adding more context to the brief.`);
+
+  // Does a better Prompt Doctor score mean a better chance of working?
+  const scored = allPrompts(tasks).map((p) => ({ ...p, s: p.score ?? diagnose(p.text, p.taskType).score }));
+  const hi = scored.filter((p) => p.s >= 60);
+  const lo = scored.filter((p) => p.s < 60);
+  if (hi.length >= 2 && lo.length >= 2) {
+    const r = (list) => Math.round((list.filter((p) => p.outcome === 'worked').length / list.length) * 100);
+    out.push(`Prompts scoring 60+ in Prompt Doctor worked ${r(hi)}% of the time, vs ${r(lo)}% below 60.`);
+  }
 
   return out;
 }

@@ -48,7 +48,7 @@ const RANK_STYLE = [
 
 export default function InsightsPage({ tasks, onOpenTask }) {
   const rows = buildScoreboard(tasks);
-  const notes = insights(rows);
+  const notes = insights(rows, tasks);
   const prompts = allPrompts(tasks);
   const worked = prompts.filter((p) => p.outcome === 'worked').length;
   const rescues = rows.reduce((n, r) => n + r.rescues, 0);
@@ -139,6 +139,7 @@ export default function InsightsPage({ tasks, onOpenTask }) {
                       <span className="mt-0.5 block text-[12.5px] text-[#6B7280]">
                         {r.worked} of {r.total} worked · {r.firstTry} first-try {r.firstTry === 1 ? 'win' : 'wins'}
                         {r.rescues > 0 && ` · ${r.rescues} ${r.rescues === 1 ? 'rescue' : 'rescues'}`}
+                        {` · avg prompt score ${r.avgPromptScore}`}
                       </span>
                       <span className="mt-2 flex h-2.5 overflow-hidden rounded-full" style={{ background: p.track }}>
                         <span className="rounded-full transition-all duration-700" style={{ width: `${Math.max(r.rate * 100, 3)}%`, background: p.strip }} />

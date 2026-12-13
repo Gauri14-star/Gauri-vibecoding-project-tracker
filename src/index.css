@@ -125,3 +125,5 @@ body {
 .mochi-walking .mochi-tail { animation-duration: 0.2s; }
 @keyframes mochi-trot { 0%, 100% { translate: 0 0; rotate: -3deg; } 50% { translate: 0 -4px; rotate: 3deg; } }
 @keyframes mochi-step { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.mochi-bone .mochi-tail { animation-duration: 0.16s; }
+.mochi-bone svg { animation: mochi-jump 0.6s cubic-bezier(.34,1.56,.64,1) 1; }

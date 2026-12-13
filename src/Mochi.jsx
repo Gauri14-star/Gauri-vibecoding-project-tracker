@@ -31,7 +31,8 @@ function writeFlag(key, on) {
 
 export function Puppy({ mood = 'idle', collar = false }) {
   const sleeping = mood === 'sleep';
-  const happy = mood === 'happy' || mood === 'jump';
+  const bone = mood === 'bone';
+  const happy = mood === 'happy' || mood === 'jump' || bone;
   const sad = mood === 'sad';
   return (
     <svg viewBox="0 0 64 64" className="h-full w-full overflow-visible" aria-hidden="true">
@@ -106,6 +107,16 @@ export function Puppy({ mood = 'idle', collar = false }) {
         </g>
       )}
 
+      {bone && (
+        <g className="mochi-bone-toy">
+          <rect x="21" y="36.5" width="22" height="4.5" rx="2.2" fill="#FFF8EC" stroke="#D9B98C" strokeWidth="1" />
+          <circle cx="21" cy="36.5" r="3" fill="#FFF8EC" stroke="#D9B98C" strokeWidth="1" />
+          <circle cx="21" cy="41" r="3" fill="#FFF8EC" stroke="#D9B98C" strokeWidth="1" />
+          <circle cx="43" cy="36.5" r="3" fill="#FFF8EC" stroke="#D9B98C" strokeWidth="1" />
+          <circle cx="43" cy="41" r="3" fill="#FFF8EC" stroke="#D9B98C" strokeWidth="1" />
+          <rect x="21" y="37" width="22" height="3.6" fill="#FFF8EC" />
+        </g>
+      )}
       {sleeping && (
         <g className="mochi-zzz" fill="#7C8CF8" fontFamily="Inter, sans-serif" fontWeight="700">
           <text x="50" y="14" fontSize="9">z</text>
@@ -454,6 +465,10 @@ export default function MochiBuddy({ tasks = [] }) {
           react('sad', 1600);
           sounds.whine();
           say("Oops, I couldn't copy that. Please try again.");
+        } else if (type === 'bone') {
+          react('bone', 2600);
+          sounds.happy();
+          say(`A bone for you! That prompt scores ${title}. Good human!`, 3200);
         } else if (type === 'scoreboard') {
           react('happy', 1400);
           sounds.pop();
