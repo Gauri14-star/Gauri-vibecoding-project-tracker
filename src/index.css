@@ -83,3 +83,45 @@ body {
 .today-head {
   background: linear-gradient(135deg, #94A5FD, #7C8CF8);
 }
+
+/* ---------- Mochi the puppy ---------- */
+.mochi svg * { transform-box: fill-box; }
+.mochi-head { transform-origin: 50% 85%; transition: transform 0.35s cubic-bezier(.34,1.56,.64,1); }
+.mochi:hover .mochi-head { transform: rotate(-12deg); }
+.mochi-curious .mochi-head { transform: rotate(14deg); }
+.mochi-eyes { transform-origin: center; animation: mochi-blink 4.5s infinite; }
+.mochi-tail { transform-origin: 0% 100%; animation: mochi-wag 0.9s ease-in-out infinite alternate; }
+.mochi-wag .mochi-tail, .mochi-jump .mochi-tail, .mochi-happy .mochi-tail { animation-duration: 0.16s; }
+.mochi-sleep .mochi-tail, .mochi-sad .mochi-tail, .mochi-worried .mochi-tail { animation: none; }
+.mochi-jump svg { animation: mochi-jump 0.6s cubic-bezier(.34,1.56,.64,1) 2; }
+.mochi-sleep .mochi-body, .mochi-sleep .mochi-head { animation: mochi-breathe 3s ease-in-out infinite; transform-origin: 50% 100%; }
+.mochi-ear-l, .mochi-ear-r { transform-origin: 50% 0%; transition: transform 0.3s; }
+.mochi-ear-l.mochi-ear-down { transform: rotate(18deg); }
+.mochi-ear-r.mochi-ear-down { transform: rotate(-18deg); }
+.mochi-zzz text { animation: mochi-float 2.4s ease-in-out infinite; }
+.mochi-zzz text:nth-child(2) { animation-delay: 0.6s; }
+.mochi-sparkle path { transform-origin: center; animation: mochi-twinkle 0.5s ease-in-out infinite alternate; }
+.mochi-bubble { animation: pop-in 0.18s ease-out; }
+
+@keyframes mochi-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes mochi-wag { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
+@keyframes mochi-jump {
+  0% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(0) scale(1.1, 0.88); }
+  50% { transform: translateY(-9px) scale(0.95, 1.06); }
+  80% { transform: translateY(0) scale(1.06, 0.94); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes mochi-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03, 0.97); } }
+@keyframes mochi-float { 0% { opacity: 0; transform: translateY(3px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-5px); } }
+@keyframes mochi-twinkle { from { transform: scale(0.6); opacity: 0.6; } to { transform: scale(1.1); opacity: 1; } }
+
+/* Mochi companion: eyes follow the cursor, walking bounce */
+.mochi-look { transform: translate(var(--lx, 0px), var(--ly, 0px)); transition: transform 0.12s ease-out; }
+.mochi-buddy { filter: drop-shadow(0 8px 10px rgba(60,60,140,0.25)); }
+.mochi-walking > span { animation: mochi-trot 0.32s ease-in-out infinite; }
+.mochi-walking .mochi-paw-l { animation: mochi-step 0.32s ease-in-out infinite; }
+.mochi-walking .mochi-paw-r { animation: mochi-step 0.32s ease-in-out infinite 0.16s; }
+.mochi-walking .mochi-tail { animation-duration: 0.2s; }
+@keyframes mochi-trot { 0%, 100% { translate: 0 0; rotate: -3deg; } 50% { translate: 0 -4px; rotate: 3deg; } }
+@keyframes mochi-step { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }

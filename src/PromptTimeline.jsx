@@ -1,5 +1,6 @@
 // Prompt Timeline (M12 secret-sauce): log every prompt you tried for a task,
 // which AI tool you used, and whether it worked.
+import { mochi } from './mochiBus.js';
 import { useState } from 'react';
 import { timeAgo } from './timeAgo.js';
 
@@ -24,6 +25,7 @@ export default function PromptTimeline({ prompts = [], onChange }) {
       at: new Date().toISOString(),
     };
     onChange([...prompts, entry]);
+    mochi(outcome === 'worked' ? 'worked' : 'failed');
     setText('');
   }
 

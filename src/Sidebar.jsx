@@ -1,4 +1,5 @@
 // Left navigation, styled after the inspo dashboard.
+import { MochiLogo } from './Mochi.jsx';
 import Icon from './Icons.jsx';
 
 export const PAGES = [
@@ -8,13 +9,12 @@ export const PAGES = [
   { id: 'team', label: 'Team', icon: 'team', group: 'Communication' },
 ];
 
-export default function Sidebar({ page, onNavigate, badges = {}, children }) {
+export default function Sidebar({ page, onNavigate, badges = {}, tasks = [], children }) {
   const groups = ['Main', 'Communication'];
   return (
     <aside className="flex w-[220px] shrink-0 flex-col bg-white pb-6 pt-8">
-      <div className="mb-10 flex items-center gap-2 px-7">
-        <span aria-hidden="true" className="h-7 w-7 rounded-full" style={{ background: 'radial-gradient(circle at 40% 40%, #7C7CFA 0%, #5B5DF0 45%, rgba(91,93,240,0.15) 75%)' }} />
-        <span className="text-[22px] font-medium tracking-tight text-[#1F2937]">FetchPup</span>
+      <div className="mb-10 px-5">
+        <MochiLogo />
       </div>
 
       {groups.map((g) => (

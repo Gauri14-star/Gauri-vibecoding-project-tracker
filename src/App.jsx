@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { SEED_TASKS } from './seedTasks.js';
 import TaskModal from './TaskModal.jsx';
-import { Toast } from './TeamStrip.jsx';
 import Sidebar from './Sidebar.jsx';
 import ProjectCards from './ProjectCards.jsx';
 import StatusCards from './StatusCards.jsx';
@@ -12,6 +11,9 @@ import Icon from './Icons.jsx';
 import { copyTaskContext } from './copyContext.js';
 import AnchorBoard, { DEFAULT_ANCHORS } from './AnchorBoard.jsx';
 import { launchConfetti } from './confetti.js';
+import { mochi } from './mochiBus.js';
+import MochiBuddy from './Mochi.jsx';
+import { getDueState } from './dueTint.js';
 
 // The four columns of the board, in render order.
 export const STAGES = [
@@ -49,8 +51,6 @@ export function useLocalStorage(key, initialValue) {
 export default function App() {
   const [tasks, setTasks] = useLocalStorage('fetchpup.tasks', SEED_TASKS);
   const [editing, setEditing] = useState(null);
-  const [toast, setToast] = useState('');
-  const [highlightId, setHighlightId] = useState(null);
   const [anchors, setAnchors] = useLocalStorage('vibetracker.anchors', DEFAULT_ANCHORS);
   const [page, setPage] = useState('board');
 
@@ -61,19 +61,19 @@ export default function App() {
   const doneCount = tasks.filter((t) => t.status === 'done').length;
   const progress = tasks.length ? Math.round((doneCount / tasks.length) * 100) : 0;
 
-  function showToast(message, id = null) {
-    setToast(message);
-    setHighlightId(id);
-    setTimeout(() => {
-      setToast('');
-      setHighlightId(null);
-    }, 2000);
-  }
-
   function handOff(id, name) {
     setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, assignee: name } : t)));
-    showToast(`Handed off to ${name}.`, id);
+    mochi('handoff', { label: name });
   }
+
+  // Mochi hops onto the task window while it is open.
+  const editingOpen = Boolean(editing);
+  useEffect(() => {
+    if (editing) mochi('modal-open', { isNew: !editing.id, title: editing.title });
+    else mochi('modal-close');
+    // only when the window opens or closes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editingOpen]);
 
   // Drag and drop / keyboard move (M12 secret-sauce).
   function moveTask(id, status) {
@@ -83,29 +83,48 @@ export default function App() {
     const label = STAGES.find((s) => s.id === status).label;
     if (status === 'done') {
       launchConfetti();
-      showToast(`Shipped! "${task.title}" is done.`, id);
+      mochi('done', { title: task.title });
     } else {
-      showToast(`Moved to ${label}.`, id);
+      mochi('moved', { label });
     }
   }
 
   async function copyContext(task) {
     try {
       await copyTaskContext(task);
-      showToast('Context copied! Paste it into your AI chat.', task.id || null);
+      mochi('copied');
     } catch {
-      showToast('Could not copy - please try again.');
+      mochi('copy-failed');
     }
+  }
+
+  // Tell Mochi if a saved task is overdue or due very soon (different sounds for each).
+  function dueAlert(task) {
+    const due = getDueState(task);
+    if (due.state === 'overdue') {
+      mochi('overdue', { title: task.title });
+      return true;
+    }
+    if (due.state === 'warning') {
+      mochi('urgent', { title: task.title, label: due.label.toLowerCase() });
+      return true;
+    }
+    return false;
   }
 
   function saveTask(task) {
     if (task.id) {
       const before = tasks.find((t) => t.id === task.id);
-      if (before && before.status !== 'done' && task.status === 'done') launchConfetti();
+      if (before && before.status !== 'done' && task.status === 'done') {
+        launchConfetti();
+        mochi('done', { title: task.title });
+      }
       setTasks((prev) => prev.map((t) => (t.id === task.id ? task : t)));
+      if (before && before.dueDate !== task.dueDate) dueAlert(task);
     } else {
       const today = new Date().toISOString().slice(0, 10);
       setTasks((prev) => [...prev, { ...task, id: String(Date.now()), createdDate: today }]);
+      if (!dueAlert(task)) mochi('created');
     }
     setEditing(null);
   }
@@ -113,6 +132,7 @@ export default function App() {
   function deleteTask(id) {
     if (!window.confirm("Delete this task? This can't be undone.")) return;
     setTasks((prev) => prev.filter((t) => t.id !== id));
+    mochi('deleted');
     setEditing(null);
   }
 
@@ -131,6 +151,7 @@ export default function App() {
         <Sidebar
           page={page}
           onNavigate={setPage}
+          tasks={tasks}
           badges={{ deliverables: `${anchors.filter((a) => a.url).length}/${anchors.length}`, team: TEAM.length }}
         />
 
@@ -182,7 +203,7 @@ export default function App() {
         />
       )}
 
-      <Toast message={toast} />
+      <MochiBuddy tasks={tasks} />
     </div>
   );
 }
