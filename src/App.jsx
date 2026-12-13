@@ -183,7 +183,7 @@ export default function App() {
             </div>
           )}
 
-          {page === 'insights' && <InsightsPage tasks={tasks} team={TEAM} />}
+          {page === 'insights' && <InsightsPage tasks={tasks} onOpenTask={(id) => setEditing(tasks.find((t) => t.id === id) || null)} />}
 
           {page === 'deliverables' && <AnchorBoard anchors={anchors} onChange={updateAnchor} />}
 

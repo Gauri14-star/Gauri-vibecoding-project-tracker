@@ -454,6 +454,10 @@ export default function MochiBuddy({ tasks = [] }) {
           react('sad', 1600);
           sounds.whine();
           say("Oops, I couldn't copy that. Please try again.");
+        } else if (type === 'scoreboard') {
+          react('happy', 1400);
+          sounds.pop();
+          say(`${label} is top dog with ${title}! Click a row to see its prompts.`, 3600);
         } else if (type === 'handoff') {
           react('wag', 900);
           sounds.pop();
