@@ -5,10 +5,11 @@ import Icon from './Icons.jsx';
 import { Avatar } from './TeamStrip.jsx';
 import { PASTELS, OWNER_PASTEL, STATUS_PROGRESS } from './palette.js';
 
-const START_HOUR = 8;
-const END_HOUR = 18;
+const START_HOUR = 6;
+const END_HOUR = 24;
 const SLOT = 30; // minutes per row
-const ROW = 56; // px per row
+const ROW = 56; // px per 30-min row
+const BLOCK = 2; // block height in rows (1 hour)
 const SLOTS = ((END_HOUR - START_HOUR) * 60) / SLOT;
 
 function iso(d) {
@@ -28,7 +29,7 @@ export function timeFor(task) {
   let sum = 0;
   for (let i = 0; i < task.id.length; i += 1) sum += task.id.charCodeAt(i);
   const slot = 2 + (sum % 14);
-  const mins = START_HOUR * 60 + slot * SLOT;
+  const mins = 8 * 60 + slot * SLOT; // defaults stay between 09:00 and 15:30
   return `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
 }
 
@@ -63,8 +64,9 @@ function EventBlock({ task, onOpen, style }) {
               {task.prompts.length}
             </span>
           )}
+          <span className="ml-auto text-[11px] font-semibold">{timeFor(task)}</span>
         </div>
-        <p className="mt-1.5 line-clamp-3 text-[12px] font-medium leading-[1.3]">{task.title}</p>
+        <p className="mt-1.5 line-clamp-2 text-[12px] font-medium leading-[1.3]">{task.title}</p>
       </div>
       <div className="flex h-2.5 w-full" style={{ background: p.track }}>
         <div style={{ width: `${pct * 100}%`, background: p.strip }} />
@@ -85,8 +87,13 @@ export default function WeekCalendar({ tasks, onOpen, onReplay }) {
   }, []);
 
   useEffect(() => {
-    if (scroller.current) scroller.current.scrollTop = ROW; // start at 08:30
-  }, [view]);
+    if (!scroller.current) return;
+    // Start just above the earliest task this week (or 08:30).
+    const keys = new Set(days.map(iso));
+    const slots = tasks.filter((t) => keys.has(t.dueDate)).map((t) => slotOf(timeFor(t)));
+    scroller.current.scrollTop = slots.length ? Math.max(0, Math.min(...slots) - 1) * ROW : ROW;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view, offset]);
 
   const todayIso = iso(now);
   const base = new Date(now);
@@ -194,39 +201,49 @@ export default function WeekCalendar({ tasks, onOpen, onReplay }) {
                 })}
               </div>
 
-              {days.map((d) => {
+              {days.map((d, dayIdx) => {
                 const key = iso(d);
                 const today = key === todayIso;
                 const dayTasks = tasks.filter((t) => t.dueDate === key);
-                const bySlot = {};
-                dayTasks.forEach((t) => {
-                  const s = slotOf(timeFor(t));
-                  (bySlot[s] = bySlot[s] || []).push(t);
-                });
+                // No overlaps: a card that would clash with the one above is moved down
+                // just below it. Each card shows its real time, so nothing is misleading.
+                const GAP = 6;
+                let bottom = -Infinity;
+                const placed = dayTasks
+                  .map((t) => ({ t, s: slotOf(timeFor(t)) }))
+                  .sort((a, b) => a.s - b.s || a.t.id.localeCompare(b.t.id))
+                  .map((p) => {
+                    const top = Math.max(p.s * ROW + 4, bottom + GAP);
+                    bottom = top + ROW * BLOCK - 8;
+                    return { ...p, top };
+                  });
                 return (
                   <div key={key} className={`relative flex-1 ${today ? 'today-stripes rounded-xl' : ''}`}>
-                    {Object.entries(bySlot).flatMap(([s, list]) =>
-                      list.map((t, i) => (
-                        <EventBlock
-                          key={t.id}
-                          task={t}
-                          onOpen={onOpen}
-                          style={{
-                            top: Number(s) * ROW + 4,
-                            height: ROW * 2 - 8,
-                            left: `calc(${(i / list.length) * 100}% + 6px)`,
-                            width: `calc(${100 / list.length}% - 12px)`,
-                          }}
-                        />
-                      )),
-                    )}
+                    {placed.map(({ t, top }) => (
+                      <EventBlock
+                        key={t.id}
+                        task={t}
+                        onOpen={onOpen}
+                        style={{
+                          top,
+                          height: ROW * BLOCK - 8,
+                          left: 6,
+                          right: 6,
+                        }}
+                      />
+                    ))}
                   </div>
                 );
               })}
 
               {showNow && (
-                <div aria-hidden="true" className="pointer-events-none absolute left-14 right-0 z-10 flex items-center" style={{ top: nowTop }}>
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#5B6BE8]" />
+                <div aria-hidden="true" className="pointer-events-none absolute left-0 right-0 z-[100] flex items-center" style={{ top: nowTop, transform: 'translateY(-50%)' }}>
+                  <span className="w-14 shrink-0">
+                    <span className="rounded-full bg-[#5B6BE8] px-1.5 py-0.5 text-[11px] font-semibold text-white shadow-sm">
+                      {String(now.getHours()).padStart(2, '0')}:{String(now.getMinutes()).padStart(2, '0')}
+                    </span>
+                  </span>
+                  <span className="h-3 w-3 shrink-0 rounded-full border-2 border-white bg-[#5B6BE8] shadow" />
                   <span className="h-[2px] flex-1 bg-[#5B6BE8]" />
                 </div>
               )}
