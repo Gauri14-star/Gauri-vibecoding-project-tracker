@@ -1,4 +1,4 @@
-// Mochi, the FetchPup puppy.
+// Mochi, the Aivora puppy.
 // - MochiLogo: the small mascot in the sidebar logo (blinks and wags).
 // - MochiBuddy: the companion who walks along the bottom of the screen. She follows your
 //   cursor and the task you are dragging, her eyes watch the cursor, she runs to the card
@@ -147,12 +147,12 @@ export function MochiLogo() {
         type="button"
         onClick={() => mochi('call')}
         title="Call Mochi"
-        aria-label="Call Mochi, the FetchPup puppy"
+        aria-label="Call Mochi, the Aivora puppy"
         className="mochi mochi-idle h-10 w-10 shrink-0 rounded-full"
       >
         <Puppy />
       </button>
-      <span className="text-[21px] font-semibold tracking-tight text-[#1F2937]">FetchPup</span>
+      <span className="text-[21px] font-semibold tracking-tight text-[#1F2937]">Aivora</span>
       <div className="ml-auto flex flex-col">
         <button type="button" onClick={toggleSound} aria-pressed={!muted} aria-label={muted ? 'Turn Mochi sounds on' : 'Turn Mochi sounds off'} title={muted ? 'Sounds off' : 'Sounds on'} className={`${btn} ${muted ? 'text-[#C4C8D8]' : 'text-[#5B5DC1]'}`}>
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -458,6 +458,10 @@ export default function MochiBuddy({ tasks = [] }) {
           react('happy', 1400);
           sounds.pop();
           say(`${label} is top dog with ${title}! Click a row to see its prompts.`, 3600);
+        } else if (type === 'visitor') {
+          react('curious', 1400);
+          sounds.bark();
+          say(`Woof! ${label} just joined the board.`, 3000);
         } else if (type === 'handoff') {
           react('wag', 900);
           sounds.pop();

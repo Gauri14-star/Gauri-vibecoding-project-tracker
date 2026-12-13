@@ -137,8 +137,14 @@ export default function WeekCalendar({ tasks, onOpen }) {
               {t}
             </button>
           ))}
-          <button type="button" onClick={() => setOffset(0)} aria-label="Jump to today" className="w-[72px] rounded-full bg-white py-2 text-[13px] font-semibold text-[#374151] hover:bg-[#F9FAFB]">
-            ...
+          <button
+            type="button"
+            onClick={() => setOffset(0)}
+            disabled={offset === 0}
+            title={offset === 0 ? 'You are on today' : 'Jump back to today'}
+            className="w-[88px] rounded-full bg-white py-2 text-[13px] font-medium text-[#374151] transition hover:bg-[#F9FAFB] disabled:cursor-default disabled:text-[#9CA3AF]"
+          >
+            Today
           </button>
         </div>
       </div>

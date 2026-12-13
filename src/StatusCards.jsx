@@ -33,6 +33,7 @@ function FilterChip({ icon, label, n, active, accent, onClick }) {
     >
       <Icon name={icon} className="h-4 w-4" />
       <span className="font-semibold text-[#1F2937]">{n}</span> {label}
+      {active && <span aria-hidden="true" className="ml-0.5 text-[14px] leading-none text-[#6B7280]">&times;</span>}
     </button>
   );
 }
@@ -170,6 +171,16 @@ export default function StatusCards({ tasks, stages, onOpen, onDropTask }) {
                 </button>
               </div>
 
+              {filter && (
+                <div className="-mt-1 mb-3 flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-[12.5px]" style={{ background: accent.soft }}>
+                  <span className="text-[#374151]">
+                    Showing <b>{list.length}</b> of {all.length} with {filter === 'prompts' ? 'prompts' : 'a brief'}
+                  </span>
+                  <button type="button" onClick={() => toggle(filter)} className="shrink-0 rounded-full bg-white px-2.5 py-0.5 font-semibold text-[#5B5DC1] shadow-sm hover:bg-[#F5F7FF]">
+                    Show all
+                  </button>
+                </div>
+              )}
               <ul className="scroll-thin -mx-1 flex max-h-[320px] flex-1 flex-col gap-2.5 overflow-y-auto px-1 py-1">
                 {list.map((t) => (
                   <Item key={t.id} task={t} stageId={stage.id} onOpen={onOpen} onMove={moveBy} dragging={dragging} setDragging={setDragging} />

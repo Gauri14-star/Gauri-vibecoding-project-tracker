@@ -1,6 +1,6 @@
-# FetchPup: Design
+# Aivora: Design
 
-**Status:** Design system for FetchPup (formerly VibeBoard). Complete.
+**Status:** Design system for Aivora (formerly VibeBoard, then FetchPup). Complete.
 
 ## 1. Mood / vibe
 
@@ -80,8 +80,8 @@ Sizes: page title 30px bold; section labels 12px mono uppercase with wide tracki
 
 ## 6. Logo / wordmark
 
-- **Product name:** FetchPup
-- **Wordmark style:** "FetchPup" in Space Grotesk bold, text-primary, next to a white paw icon in an indigo-to-violet rounded tile. Mascot: Mochi, a pixel-art puppy.
+- **Product name:** Aivora
+- **Wordmark style:** "Aivora" in Inter semibold, #1F2937, next to a small Mochi puppy. Mascot: Mochi, an illustrated puppy who walks along the bottom of the screen, follows the cursor and gives all feedback in a speech bubble (with sounds).
 
 ## 7. Out of scope (this hackathon)
 
@@ -93,7 +93,7 @@ No dark mode toggle (light only), no multiple themes, no heavy animations beyond
 Copied from the Jiron Time Tracker inspo.
 
 - **Shell:** white-ish `#F4F7FE` panel with 40px corners, floating on the periwinkle gradient.
-- **Sidebar (white):** FetchPup logo, groups "Main" (Board, AI Insights, Deliverables) and "Communication" (Team), active item with a 3px indigo bar, user at the bottom.
+- **Sidebar (white):** Aivora logo, groups "Main" (Board, AI Insights, Deliverables) and "Communication" (Team), active item with a 3px indigo bar, user at the bottom.
 - **Header:** page title left, round white buttons right (new task, settings, help, bell).
 - **Board page:**
   1. Four pastel cards (one per teammate + whole project): avatar stack, title, current task, bottom progress strip.

@@ -1,4 +1,4 @@
-// Deliverable Anchor Board (M11 project-deliverables), restyled in the FetchPup pastel look.
+// Deliverable Anchor Board (M11 project-deliverables), restyled in the Aivora pastel look.
 // Four pinned slots; each saves one URL to localStorage.
 import { PASTELS } from './palette.js';
 import { CheckCircle } from './Icons.jsx';

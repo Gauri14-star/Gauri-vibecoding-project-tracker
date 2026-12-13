@@ -1,4 +1,4 @@
-// Small outline icons used across FetchPup (Lucide-style paths).
+// Small outline icons used across Aivora (Lucide-style paths).
 const PATHS = {
   board: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M12 6v6l4 2',
   projects: 'M9 2h6v4H9z M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2 M9 11h.01 M13 11h3 M9 16h.01 M13 16h3',

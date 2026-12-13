@@ -7,6 +7,7 @@ import StatusCards from './StatusCards.jsx';
 import WeekCalendar from './WeekCalendar.jsx';
 import TeamPage from './TeamPage.jsx';
 import InsightsPage from './InsightsPage.jsx';
+import LiveViewers from './LiveViewers.jsx';
 import Icon from './Icons.jsx';
 import { copyTaskContext } from './copyContext.js';
 import AnchorBoard, { DEFAULT_ANCHORS } from './AnchorBoard.jsx';
@@ -159,6 +160,7 @@ export default function App() {
           <header className="mb-6 flex items-center justify-between gap-4">
             <h1 className="text-[24px] font-semibold text-[#1F2937]">{titles[page]}</h1>
             <div className="flex items-center gap-3">
+              <LiveViewers page={page} />
               <button type="button" onClick={() => setEditing({})} aria-label="New task" title="New task" className={roundBtn}>
                 <Icon name="plus" className="h-5 w-5" strokeWidth={2.2} />
               </button>
